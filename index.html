@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel del operador BICHO</title>
+<meta name="claude:search" content="Maqueta interactiva de la interfaz de operación de una tuneladora pequeña, con datos simulados. Una franja de estado global (lista, excavando, advertencia, falla, paro de emergencia, sin conexión) dice qué pasó y qué hacer; muestra avance en 30 segmentos, desviación en planta y perfil, salida prevista, estado por módulo y motor, controles manuales con cruceta, enclavamientos, rearme en dos pasos y registro de eventos. Tema claro, formas rectas y barras lineales, estilo de panel industrial ISA-101.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Blinker:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#010D63;--blue:#04137A;--or:#EF8B01;--or2:#FFA21F;--steel:#B3B6BF;--gl:#DADADA;--fog:#E8E9F1;--red:#C8102E;--w:#fff}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html,body{margin:0}
+body{background:var(--fog);color:var(--navy);font:16px/1.45 Blinker,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.ru{font-family:"Russo One",Blinker,sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:1.05;letter-spacing:.01em}
+h2{font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.lbl{font-size:14px;font-weight:700}
+.sm{font-size:14px}
+.tbc{display:inline-block;font-size:13px;font-weight:600;border:1px dashed var(--navy);padding:1px 7px;white-space:nowrap}
+.scroll{overflow-x:auto}
+img{max-width:100%}
+
+/* top bar */
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 20px;padding:10px max(16px,2vw);background:var(--navy);color:var(--w)}
+.top .logo{height:34px;width:auto;display:block}
+.ttl{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ttl div b{display:block;font:400 15px/1.1 "Russo One",sans-serif;text-transform:uppercase}
+.ttl div span{font-size:14px;color:var(--gl)}
+.tb{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 12px}
+.tb div{display:grid;gap:2px}
+.tb small{font-size:12px;font-weight:700;color:var(--gl);text-transform:uppercase;letter-spacing:.04em}
+.tb b{font:400 14px/1 "Russo One",sans-serif;text-transform:uppercase;border:1px solid var(--steel);padding:4px 7px;white-space:nowrap}
+.tb b.off{background:var(--steel);color:var(--navy);border-color:var(--steel)}
+.tb b.bad{background:var(--red);border-color:var(--red)}
+.tb b.sim{border-style:dashed}
+.spec{margin:6px 0 6px auto;flex:none;border:1px solid var(--navy);background:var(--w);color:var(--navy);padding:6px 12px;min-height:36px;font-weight:700}
+.spec[aria-pressed=true]{background:var(--navy);color:var(--w)}
+.estop{background:var(--red);color:var(--w);border:2px solid var(--w);font:400 18px/1 "Russo One",sans-serif;text-transform:uppercase;padding:12px 18px;min-height:52px}
+
+/* strip */
+.strip{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;align-items:center;gap:8px 24px;padding:14px max(16px,2vw);background:var(--w);color:var(--navy);border-bottom:2px solid var(--gl)}
+.strip .st{font:400 clamp(30px,4.2vw,48px)/1 "Russo One",sans-serif;text-transform:uppercase}
+.strip p{margin:0}
+.strip .what{font-size:19px;font-weight:700}
+.strip .do{font-size:16px}
+.strip .also{font-size:14px;font-weight:700;margin-top:2px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{border:1px solid currentColor;padding:4px 10px;font-size:14px;font-weight:700}
+.s-ADVERTENCIA{background:var(--or)}
+.s-FALLA,.s-PARO{background:var(--red);color:var(--w);border-color:var(--red)}
+.s-SIN{background:var(--steel)}
+#frame{position:fixed;inset:0;border:8px solid var(--red);pointer-events:none;z-index:30;display:none}
+body.alarm #frame{display:block}
+
+/* tabs */
+.tabs{display:flex;padding:0 max(16px,2vw);background:var(--w);border-bottom:1px solid var(--gl)}
+.tabs a{flex:none;padding:13px 16px;min-height:46px;text-decoration:none;color:var(--navy);font:400 14px/1.2 "Russo One",sans-serif;text-transform:uppercase;border-bottom:4px solid transparent}
+.tabs a.on{border-color:var(--navy);background:var(--fog)}
+
+/* layout */
+.view{display:none;max-width:1500px;margin:0 auto;padding:16px max(16px,2vw) 24px}
+.view.on{display:block}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:start}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:1/-1}
+.r2{grid-row:span 2}
+.card{background:var(--w);border:1px solid var(--gl);padding:16px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font:400 12px/1 "Russo One";text-transform:uppercase;padding:4px 6px;border:1px solid var(--navy)}
+.tag.sd{background:var(--steel);border-color:var(--steel)}
+.dim .card:not(.keep){opacity:.45}
+.nd{display:none;background:var(--fog);border:1px solid var(--steel);padding:8px 10px;font-weight:700;margin-bottom:10px}
+.card.stale .nd{display:block}
+
+/* readouts (lista tipo índice) */
+.ro{display:grid;margin:0;padding:0}
+.ro div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px solid var(--gl)}
+.ro dt{font-size:14px;font-weight:600}
+.ro dd{margin:0;font:400 19px "Russo One";text-align:right;font-variant-numeric:tabular-nums}
+.ro dd small{font:600 13px Blinker;margin-left:3px}
+.ro .x{min-width:0}
+.ro .ADVERTENCIA dd{background:var(--or);padding:0 4px}
+.ro .FALLA dd{background:var(--red);color:var(--w);padding:0 4px}
+.ro .SINDATO dd{color:#5b5f73}
+
+/* avance */
+.big{font:400 clamp(52px,6vw,76px)/1 "Russo One",sans-serif}
+.big small{font-size:22px}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 28px;margin:10px 0 14px}
+.kpis div span{display:block;font-size:14px;font-weight:700}
+.kpis b{font:400 22px "Russo One",sans-serif}
+.segs{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
+.segs i{height:22px;background:var(--gl)}
+.segs i.d{background:var(--navy)}
+.segs i.c{background:linear-gradient(90deg,var(--navy) var(--p),var(--gl) var(--p))}
+.phases{display:grid;grid-template-columns:2fr 12fr 8fr 8fr;margin-top:6px;font-size:13px;font-weight:700}
+.phases div{border-left:2px solid var(--navy);padding:2px 6px;overflow:hidden;white-space:nowrap}
+.phases div.on{background:var(--fog)}
+.axis{display:flex;justify-content:space-between;font-size:13px;margin-top:2px}
+.rsum{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:8px 10px;background:var(--fog);border-left:4px solid var(--navy);font-size:14px}
+.rsum.att{border-color:var(--or)}
+.rsum a{color:var(--navy);font-weight:700}
+
+/* rules */
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rules li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 10px;border-left:4px solid var(--navy);background:var(--fog)}
+.rules li span{font-size:14px}
+.rules li strong{font-weight:700}
+.rules li>b{font:400 13px "Russo One";text-transform:uppercase;align-self:center}
+.rules li.att{border-color:var(--or)}.rules li.att>b{color:#7a4500}
+.rules li.pend{border-color:var(--steel)}
+
+/* charts */
+.devs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+svg.ch{display:block;width:100%;height:140px}
+.devv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.devv b{font:400 28px "Russo One"}
+.att{color:#7a4500}
+.chip{font-weight:700;font-size:14px;padding:2px 8px;border:1px solid currentColor;white-space:nowrap}
+.chip.o{background:var(--or);color:var(--navy);border-color:var(--or)}
+.chip.r{background:var(--red);color:var(--w);border-color:var(--red)}
+.chip.g{background:var(--steel);border-color:var(--steel)}
+.chip.n{background:var(--w)}
+#exitSvg{display:block;width:100%;max-width:230px;margin:0 auto}
+
+/* modules */
+.mods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mod{border:1px solid var(--gl);border-top:6px solid var(--navy);padding:10px;background:var(--w);text-align:left;display:grid;gap:6px;align-content:start}
+.mod h3{font-size:13px}
+.mod .ms{font:400 13px "Russo One";text-transform:uppercase}
+.mod.ADVERTENCIA{border-top-color:var(--or)}.mod.ADVERTENCIA .ms{background:var(--or);padding:2px 5px;justify-self:start}
+.mod.FALLA{border-top-color:var(--red)}.mod.FALLA .ms{background:var(--red);color:var(--w);padding:2px 5px;justify-self:start}
+.mod.DETENIDO{border-top-color:var(--steel)}
+.mod.SINDATO{border-top-color:var(--steel);background:repeating-linear-gradient(135deg,var(--w) 0 8px,var(--fog) 0 16px)}
+.mots{display:flex;flex-wrap:wrap;gap:4px}
+.mot{font-size:12px;font-weight:700;padding:2px 5px;border:1px solid var(--navy)}
+.mot.ADVERTENCIA{background:var(--or);border-color:var(--or)}
+.mot.FALLA{background:var(--red);color:var(--w);border-color:var(--red)}
+.mot.DETENIDO,.mot.SINDATO{background:var(--fog);border-color:var(--steel)}
+.mod .kv{font-size:13px}
+
+/* controls */
+.btn{background:var(--navy);color:var(--w);border:2px solid var(--navy);padding:10px 14px;min-height:52px;font:400 15px/1.1 "Russo One",sans-serif;text-transform:uppercase;width:100%}
+.btn.sec{background:var(--w);color:var(--navy)}
+.btn:disabled{background:var(--gl);border-color:var(--steel);color:#5b5f73;cursor:not-allowed}
+.btn.pend{outline:3px dashed var(--navy);outline-offset:-6px}
+.ctlmsg{border:2px solid var(--navy);padding:8px 10px;font-weight:700;margin-bottom:10px;font-size:15px}
+.ctlmsg.att{border-color:var(--or);background:#FFA21F22}
+.ctlmsg.bad{border-color:var(--red)}
+.ctlrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.why{font-size:14px;font-weight:700;min-height:1.2em;margin:8px 0 0}
+.pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px;justify-content:center;margin:12px auto 4px}
+.pad button{background:var(--w);border:2px solid var(--navy);font:400 20px "Russo One"}
+.pad button:disabled{border-color:var(--steel);color:var(--steel);cursor:not-allowed}
+.pad .c{font-size:12px}
+.gnc{border:2px solid var(--or);padding:10px;margin-top:10px;display:none}
+.gnc.on{display:block}
+.rearm{border:2px solid var(--red);padding:10px;margin-top:10px;display:none}
+.rearm.on{display:block}
+.rearm ol{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.rearm li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--fog);padding:6px 8px}
+.rearm li>i{font:400 14px "Russo One";font-style:normal;width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--navy)}
+.rearm li.ok>i{background:var(--navy);color:var(--w)}
+.rearm .btn{min-height:44px;width:auto}
+.rearm .nx{font-size:14px;font-weight:700;margin:8px 0 0}
+.simlink{background:none;border:0;border-bottom:1px dashed var(--navy);padding:0;font-size:13px;font-weight:700;margin-top:4px}
+
+/* log */
+.log{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;border-top:1px solid var(--gl)}
+.log li{display:grid;grid-template-columns:70px 110px minmax(0,1fr);gap:8px;padding:7px 4px;border-bottom:1px solid var(--gl);font-size:14px}
+.log time{font-weight:700}
+.log em{font-style:normal;font-weight:700}
+.log li.rej em{color:var(--red)}.log li.att em{color:#7a4500}
+
+/* bars */
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:14px}
+.bar .t{grid-column:1/-1;height:12px;position:relative;background:var(--fog);border:1px solid var(--gl)}
+.bar .t u{position:absolute;top:0;bottom:0;background:#FFA21F55}
+.bar .t s{position:absolute;top:0;bottom:0;background:#C8102E33}
+.bar .t i{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--navy)}
+.bar b{font-family:"Russo One";font-weight:400}
+.bar.ADVERTENCIA b{background:var(--or);padding:0 4px}.bar.FALLA b{background:var(--red);color:var(--w);padding:0 4px}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:700;padding:8px;border-bottom:2px solid var(--navy);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--gl)}
+td.n{font-family:"Russo One";white-space:nowrap}
+.ilk{border:1px solid var(--navy);background:var(--w);padding:6px 10px;min-height:40px;font-size:13px;font-weight:700}
+.ilk.byp{background:var(--or);border-color:var(--or)}
+
+/* safety block (del panel antiguo) */
+.saf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.big2{font:400 22px/1.1 "Russo One";text-transform:uppercase;border:2px solid var(--navy);padding:8px 12px;display:inline-block}
+.big2.r{background:var(--red);border-color:var(--red);color:var(--w)}
+.ilist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ilist li{border:2px solid var(--red);padding:8px 10px}
+.ilist li b{font:400 15px "Russo One";text-transform:uppercase;display:block}
+.ilist li span{font-size:14px}
+.ilist li.ok{border-color:var(--navy)}
+
+/* camera */
+.cam{position:relative;background:#111;aspect-ratio:16/9;max-height:280px;width:100%;margin-top:6px}
+.cam svg{display:block;width:100%;height:100%}
+.cam .ov{position:absolute;left:10px;right:10px;top:8px;display:flex;justify-content:space-between;color:#fff;font:400 13px "Russo One"}
+.cam .lost{position:absolute;inset:0;display:none;place-items:center;background:var(--steel);color:var(--navy);text-align:center;font-weight:700;padding:10px}
+.cam.off .lost{display:grid}
+.cam.bk{outline:4px solid var(--or)}
+.cam .bkl{position:absolute;left:10px;bottom:8px;background:var(--or);color:var(--navy);font:400 13px "Russo One",sans-serif;text-transform:uppercase;padding:3px 8px}
+
+/* 3D + inicio */
+.ph{border:2px dashed var(--steel);background:var(--w);min-height:360px;display:grid;place-items:center;text-align:center;padding:24px}
+.ph p{max-width:52ch;margin-left:auto;margin-right:auto}
+.ph a{color:var(--navy);font-weight:700}
+.home{background:var(--w);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;align-items:center;padding:clamp(24px,5vw,64px);min-height:440px}
+.home .bicho{justify-self:center;height:clamp(220px,34vw,380px);width:auto}
+.home .lp{width:min(100%,420px);height:auto;display:block;margin-bottom:22px}
+.home p{max-width:46ch}
+
+/* scenario bar */
+.scen{max-width:1500px;margin:0 auto;padding:0 max(16px,2vw) 40px}
+.scen .card{border:2px dashed var(--steel)}
+.sb{display:flex;flex-wrap:wrap;gap:6px}
+.sb button{border:1px solid var(--navy);background:var(--w);padding:8px 12px;min-height:44px;font-size:14px;font-weight:700}
+.sb button[aria-pressed=true]{background:var(--navy);color:var(--w)}
+.scen p{font-size:14px;margin:8px 0 0}
+
+/* dialog */
+.dlg{display:none;position:fixed;inset:0;background:#010D6399;z-index:40;place-items:center;padding:16px}
+.dlg.on{display:grid}
+.dlg>div{background:var(--w);border:2px solid var(--navy);padding:18px;max-width:440px;width:100%}
+.dlg p{margin:8px 0 12px}
+.dlg input{font:16px Blinker;width:100%;min-height:44px;padding:8px;border:1px solid var(--navy)}
+.dlg .row{display:flex;gap:8px;margin-top:12px}
+.dlg .row .btn{width:auto}
+
+body.spect .ctl{display:none!important}
+.ro-only{display:none}
+body.spect .ro-only{display:inline-block}
+
+@media (max-width:1100px){.g6{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense}.tabs a{padding:13px 10px}.c2,.c3{grid-column:span 1}.c4,.c6{grid-column:1/-1}.r2{grid-row:auto}.mods{grid-template-columns:repeat(3,minmax(0,1fr))}.saf{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .top{grid-template-columns:minmax(0,1fr)}.tb{justify-content:flex-start}
+  .g6{grid-template-columns:minmax(0,1fr)}.c2,.c3,.c4{grid-column:1/-1}
+  .strip{grid-template-columns:minmax(0,1fr)}
+  .devs,.saf,.home{grid-template-columns:minmax(0,1fr)}
+  .mods{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .segs i{height:16px}
+  .phases{font-size:12px}.phases div:first-child{font-size:0}
+  .log li{grid-template-columns:62px minmax(0,1fr)}.log li em{grid-column:2}.log li span{grid-column:1/-1}
+  .top .estop{position:fixed;left:12px;right:12px;bottom:12px;z-index:20}
+  .scen{padding-bottom:100px}
+  table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--gl)}table.stack td{border:0;padding:3px 0 3px 8em;display:flow-root}table.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-weight:700;font-family:Blinker}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="frame"></div>
+
+<div class="top">
+  <div class="ttl">
+    <img class="logo" src="logo-negativo.png" alt="B.I.C.H.O by Tunnel Lab">
+    <div><b>Interfaz de operación</b><span>Categoría Full <span class="ro-only tbc" style="color:#fff;border-color:#fff">Modo espectador · solo lectura</span></span></div>
+  </div>
+  <div class="tb" id="tb"></div>
+  <button class="estop ctl" id="estop">Paro de emergencia</button>
+</div>
+
+<div class="strip" id="strip" role="status" aria-live="polite">
+  <div class="st" id="gst">EXCAVANDO</div>
+  <div><p class="what" id="gwhat"></p><p class="do" id="gdo"></p><p class="also" id="galso"></p></div>
+  <div class="facts" id="gfacts"></div>
+</div>
+
+<nav class="tabs scroll" aria-label="Pantallas">
+  <a href="#operacion" data-v="operacion">Operación</a>
+  <a href="#navegacion" data-v="navegacion">Navegación</a>
+  <a href="#excavacion" data-v="excavacion">Propulsión y excavación</a>
+  <a href="#direccion" data-v="direccion">Dirección</a>
+  <a href="#seguridad" data-v="seguridad">Seguridad y CyE</a>
+  <a href="#vista-3d" data-v="vista-3d">Vista 3D</a>
+  <a href="#inicio" data-v="inicio">Inicio</a>
+  <button class="spec" id="spec" aria-pressed="false">Modo espectador</button>
+</nav>
+
+<div id="views">
+<!-- OPERACIÓN: solo lo que el operador mira cada minuto -->
+<section class="view" id="v-operacion">
+ <div class="g6">
+  <div class="card c4" id="cAv">
+    <div class="hd"><h2>Avance (chainage)</h2><span class="tag" id="tAv">GNC · cuerda</span></div>
+    <div class="nd">SIN DATO de GNC · último valor de las <span class="ndT"></span></div>
+    <div class="big"><span id="ch">12,4</span> <small>DE 30 M</small></div>
+    <div class="kpis">
+      <div><span>Velocidad de avance</span><b id="vel">—</b></div>
+      <div><span>Llegada estimada a 30 m</span><b id="eta">—</b></div>
+      <div><span>Fase</span><b id="fase">—</b></div>
+    </div>
+    <div class="segs" id="segs" aria-label="30 segmentos, uno por metro"></div>
+    <div class="phases" id="phases"><div>Lanz.</div><div>Crucero</div><div>Giro de 5°</div><div>Salida</div></div>
+    <div class="axis"><span>0 m</span><span>10</span><span>20</span><span>30 m</span></div>
+    <div class="rsum" id="rsum"></div>
+  </div>
+
+  <div class="card c2 r2 ctl keep">
+    <div class="hd"><h2>Control manual</h2><span class="tbc">por confirmar con CyE</span></div>
+    <div class="ctlmsg" id="ctlmsg"></div>
+    <div class="ctlrow"><button class="btn" id="bStart">Iniciar avance</button><button class="btn sec" id="bPause">Pausar</button></div>
+    <div class="pad" id="pad" aria-label="Cruceta de corrección">
+      <span></span><button data-d="up" aria-label="Corregir hacia arriba">▲</button><span></span>
+      <button data-d="left" aria-label="Corregir a la izquierda">◀</button><button data-d="zero" class="c" aria-label="Volver a 0°">0°</button><button data-d="right" aria-label="Corregir a la derecha">▶</button>
+      <span></span><button data-d="down" aria-label="Corregir hacia abajo">▼</button><span></span>
+    </div>
+    <p class="sm" style="text-align:center;margin:0">Cruceta: 0,5° por toque. También con las flechas del teclado.</p>
+    <p class="why" id="why"></p>
+    <div class="gnc" id="gnc"><b>GNC propone una corrección</b><p class="sm" style="margin:4px 0 8px" id="gncTxt"></p><button class="btn" id="bGnc">Solicitar corrección a CyE</button></div>
+    <div class="rearm" id="rearm">
+      <b>Rearme seguro · completadas <span id="rN">0</span>/2</b>
+      <ol>
+        <li id="r1"><i>1</i><span>Liberar el botón físico<br><button class="simlink" id="simRel">Simular: liberar botón físico</button></span><b id="r1s" class="chip r">ENCLAVADO</b></li>
+        <li id="r2"><i>2</i><span>Rearmar en pantalla (pide confirmar)</span><button class="btn" id="bRearm">Rearmar</button></li>
+      </ol>
+      <p class="nx" id="rNext"></p>
+    </div>
+  </div>
+
+  <div class="card c4" id="cDev">
+    <div class="hd"><h2>Desviación</h2><span class="sm">tolerancia ±15 cm · GNC corrige a los 15 cm</span></div>
+    <div class="nd">SIN DATO de GNC</div>
+    <div class="devs">
+      <div><span class="lbl">En planta</span><div class="devv"><b id="dy">—</b><span id="dyd" class="lbl"></span><span id="dyt" class="sm"></span></div><svg class="ch" id="chY" aria-label="Desviación en planta a lo largo del túnel"></svg></div>
+      <div><span class="lbl">En perfil</span><div class="devv"><b id="dz">—</b><span id="dzd" class="lbl"></span><span id="dzt" class="sm"></span></div><svg class="ch" id="chZ" aria-label="Desviación en perfil a lo largo del túnel"></svg></div>
+    </div>
+  </div>
+
+  <div class="card c4">
+    <div class="hd"><h2>Módulos y motores</h2><span class="sm">toca un módulo para ver su detalle</span></div>
+    <div class="mods" id="mods"></div>
+  </div>
+  <div class="card c2" id="cExit">
+    <div class="hd"><h2>Salida prevista</h2><span class="sm">pozo de llegada</span></div>
+    <div class="nd">SIN DATO de GNC</div>
+    <svg id="exitSvg" viewBox="0 0 220 220" aria-label="Dónde saldría la máquina respecto del objetivo"></svg>
+    <p class="sm" style="margin:6px 0 0" id="exitTxt"></p>
+  </div>
+ </div>
+</section>
+
+<!-- NAVEGACIÓN -->
+<section class="view" id="v-navegacion">
+ <div class="g6">
+  <div class="card c2" id="cPose"><div class="hd"><h2>Pose 6DOF</h2><span class="tag" id="tPose">GNC</span></div><div class="nd">SIN DATO de GNC · último valor de las <span class="ndT"></span></div><dl class="ro" id="pose"></dl>
+    <p class="sm">Chainage: por ahora se mide con una cuerda medidora; los detalles se coordinan con GNC. Coordenadas locales. Transformación al sistema oficial de la competencia: <span class="tbc">por confirmar</span></p></div>
+  <div class="card c2"><div class="hd"><h2>Reglas NABC 2027 en vivo</h2></div><ul class="rules" id="rules"></ul></div>
+  <div class="card c2"><div class="hd"><h2>Datos para navegar</h2></div><div class="bars" id="navBars"></div>
+    <p class="sm" style="margin:12px 0 0">GNC propone una corrección cuando la desviación llega a 15 cm. La interfaz puede avisar antes como segundo filtro, solo en navegación.</p></div>
+ </div>
+</section>
+
+<!-- PROPULSIÓN Y EXCAVACIÓN -->
+<section class="view" id="v-excavacion"><div class="g6" id="excGrid"></div></section>
+
+<!-- DIRECCIÓN -->
+<section class="view" id="v-direccion">
+ <div class="g6">
+  <div class="card c3"><div class="hd"><h2>Direccionador</h2><span class="sm">2 cuñas, 2 motores</span></div><dl class="ro" id="dirRo"></dl></div>
+  <div class="card c3"><div class="hd"><h2>Giro de 5° (regla de la competencia)</h2></div>
+    <div class="big" style="font-size:52px"><span id="hd2">0,0</span>° <small>DE 5°</small></div>
+    <div class="bars" style="margin-top:12px"><div class="bar"><span>Heading acumulado</span><b id="hdv"></b><div class="t"><i id="hdi"></i></div></div></div>
+    <p class="sm" id="turnTxt"></p></div>
+ </div>
+</section>
+
+<!-- SEGURIDAD -->
+<section class="view" id="v-seguridad">
+ <div class="g6">
+  <div class="card c6 keep"><div class="hd"><h2>Seguridad y enclavamientos</h2></div>
+    <div class="saf">
+      <div><span class="lbl">Paro de emergencia</span><br><span class="big2" id="esBig">LIBERADO</span><dl class="ro" style="margin-top:10px" id="safRo"></dl></div>
+      <div><span class="lbl">Enclavamientos activos <span id="ilN">0</span></span><ul class="ilist" id="ilist" style="margin-top:6px"></ul></div>
+      <div><span class="lbl">Rearme seguro: acciones pendientes</span><ul class="ilist" id="rlist" style="margin-top:6px"></ul></div>
+    </div></div>
+  <div class="card c2 keep"><div class="hd"><h2>Enlaces</h2></div><ul class="rules" id="links"></ul></div>
+  <div class="card c4 keep"><div class="hd"><h2>Alertas</h2><span class="sm" id="alN"></span></div><ul class="log" id="alerts"></ul></div>
+  <div class="card c6"><div class="hd"><h2>Sensores críticos</h2><span class="sm">límites de ejemplo, los define CyE</span></div>
+    <div class="scroll"><table class="stack" id="io"><thead><tr><th>Sensor</th><th>Módulo</th><th>Valor</th><th>Límites (alarma · aviso · aviso · alarma)</th><th>Estado</th><th>Enclavamiento</th></tr></thead><tbody></tbody></table></div>
+    <p class="sm" style="margin:8px 0 0">El reglamento pide poder desactivar un enclavamiento solo con aprobación de un inspector. <span class="tbc">por confirmar con CyE</span></p></div>
+  <div class="card c6 keep"><div class="hd"><h2>Registro de eventos</h2><button class="btn sec" id="csv" style="width:auto;min-height:40px">Copiar CSV</button></div>
+    <ul class="log" id="log"></ul>
+    <p class="sm" style="margin:6px 0 0">Esta maqueta no puede descargar archivos: copia el CSV y pégalo en Excel. En la versión real sería un botón de descarga.</p></div>
+ </div>
+</section>
+
+<!-- 3D -->
+<section class="view" id="v-vista-3d">
+ <div class="g6">
+  <div class="c4 ph"><div><h2>Simulador 3D del equipo</h2><p>Aquí va el simulador 3D con la pose en vivo. Esta maqueta no puede mostrar otro sitio dentro de la página; en la interfaz real, alojada junto al simulador, sí se podría. Mientras tanto se abre aparte.</p><p><a href="https://simulador-maquina-tunnel-lab.vercel.app/" target="_blank" rel="noopener">Abrir el simulador</a></p></div></div>
+  <div class="card c2" id="cPose3"><div class="hd"><h2>Pose en vivo</h2><span class="tag" id="tPose3">GNC</span></div><div class="nd">SIN DATO de GNC</div><dl class="ro" id="pose3"></dl></div>
+ </div>
+</section>
+
+<!-- INICIO -->
+<section class="view" id="v-inicio">
+  <div class="home">
+    <img class="bicho" src="bicho.png" alt="El Bicho, personaje de la marca">
+    <div>
+      <img class="lp" src="logo-positivo.png" alt="B.I.C.H.O by Tunnel Lab">
+      <h1 style="font-size:clamp(28px,3.4vw,40px)">Interfaz de operación</h1>
+      <p>Not-a-Boring Competition 2027 · Categoría Full. Aquí irá la animación oficial del Bicho (6 s); falta su versión horizontal.</p>
+      <a class="btn" href="#operacion" style="display:inline-block;width:auto;text-decoration:none;padding-top:16px">Entrar a operación</a>
+    </div>
+  </div>
+  <p class="sm">Logo y Bicho tomados del manual de identidad. Reemplazar por los archivos oficiales (SVG) cuando estén.</p>
+</section>
+</div>
+
+<div class="scen ctl">
+  <div class="card">
+    <div class="hd"><h2>Escenarios (solo para la maqueta)</h2></div>
+    <div class="sb" id="sc1"><b class="lbl" style="align-self:center">Estados:</b>
+      <button data-s="LISTA">Lista</button><button data-s="EXCAVANDO">Excavando</button><button data-s="ADVERTENCIA">Advertencia</button><button data-s="FALLA">Falla</button><button data-s="PARO">Paro de emergencia</button><button data-s="SIN">Sin conexión</button></div>
+    <div class="sb" id="sc2" style="margin-top:8px"><b class="lbl" style="align-self:center">Casos:</b>
+      <button data-f="gnc">Sin dato (GNC)</button><button data-f="frz">Sensor congelado</button><button data-f="lvl">Falla sensor de llenado</button><button data-f="cam">Sin imagen (casing)</button><button data-f="hist">Histórico caído</button><button data-f="nabc">Envío a NABC caído</button><button data-f="rej">Próximo comando rechazado</button><button data-f="spd">Avance rápido ×600</button></div>
+    <p>Este bloque no existe en la interfaz real. Los datos son supuestos y los límites de alarma son de ejemplo: los define Control y Estados. Prueba «Falla sensor de llenado» y espera 10 s para ver la cámara de slurry como respaldo.</p>
+  </div>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+  <h2 id="dlgT"></h2><p id="dlgP"></p>
+  <div id="dlgIn" style="display:none"><label class="lbl" for="insp">Nombre del inspector que lo aprobó</label><input id="insp" type="text" autocomplete="off"></div>
+  <div class="row"><button class="btn" id="dlgOk">Confirmar</button><button class="btn sec" id="dlgNo">Cancelar</button></div>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(Math.floor(n)).padStart(2,'0');
+const hms=d=>pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+const f=(v,d=1)=>v==null||isNaN(v)?'—':(+v).toFixed(d).replace('.',',').replace('-','−');
+const now=()=>hms(new Date());
+const jit=a=>(Math.random()-.5)*a;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- modelo ---------- */
+const MODS=[['cab','Cabezal'],['dir','Direccionador'],['pro','Propulsor'],['cas','Casing'],['muck','Muck removal']];
+const MODN=Object.fromEntries(MODS);
+// motores (minuta 9 nov): cabezal 1, direccionador 2, propulsor 5, casing 0, muck por confirmar
+const MOT=[['cab','M1'],['dir','M1'],['dir','M2'],['pro','M1'],['pro','M2'],['pro','M3'],['pro','M4'],['pro','M5'],['muck','M1?']].map(([mod,n],i)=>({id:'m'+i,mod,n,tc:44+i%3*3,a:14}));
+// sensores: id, nombre, módulo, unidad, alarma baja, aviso bajo, aviso alto, alarma alta, valor normal, decimales, qué inhibe si enclava
+const SEN=[
+ ['rpm','Giro del cabezal','cab','RPM',null,null,60,70,42,0,'cabezal'],
+ ['water','Presión agua de corte','cab','bar',1.5,2,5,6,3.1,1,'cabezal, propulsión'],
+ ['level','Llenado cámara de slurry','cab','%',null,null,85,95,38,0,'cabezal, muck removal'],
+ ['w1','Ángulo cuña 1','dir','°',null,null,10,11,1.2,1,'dirección'],
+ ['w2','Ángulo cuña 2','dir','°',null,null,10,11,0.6,1,'dirección'],
+ ['thrust','Empuje','pro','kN',null,null,30,36,18,1,'propulsión'],
+ ['bag','Presión de bolsa','cas','PSI',6,7,12,14,8.4,1,'propulsión, inflado del casing'],
+ ['stretch','Extensión del casing','cas','m',null,null,null,null,2.4,1,''],
+ ['line','Presión línea de barro','muck','bar',null,null,4,5,2.2,1,'cabezal, muck removal'],
+].map(([id,name,mod,u,la,lw,hw,ha,nom,d,inh])=>({id,name,mod,u,la,lw,hw,ha,nom,d,inh,v:nom,t:Date.now(),byp:null}));
+const SN=Object.fromEntries(SEN.map(s=>[s.id,s]));
+const MLIM={t:[null,null,65,75],a:[null,null,24,30]};
+
+const S={cye:1,estop:0,esStage:'',latched:0,stopFrom:'',mining:1,chain:12.4,adv:2.4,dy:3.2,dz:-2.1,ty:0.15,tz:-0.05,heading:0,roll:0.3,pitch:-0.4,
+  f:{gnc:0,frz:0,lvl:0,cam:0,hist:0,nabc:0,rej:0,spd:0},bagFault:0,slurry:38,lastT:Date.now(),lastNav:Date.now(),nabcT:Date.now(),opT:3*3600+1720,
+  log:[],pend:null,path:[],spect:0,scen:'EXCAVANDO',gncProp:null,camT:Date.now()};
+for(let x=0;x<=12.4;x+=0.25)S.path.push([x,3.2*(x/12.4)+Math.sin(x)*0.8,-2.1*(x/12.4)+Math.cos(x*0.7)*0.6]);
+
+const lvl=(v,la,lw,hw,ha)=>(la!=null&&v<=la)||(ha!=null&&v>=ha)?'FALLA':(lw!=null&&v<=lw)||(hw!=null&&v>=hw)?'ADVERTENCIA':'OK';
+const sAge=s=>(Date.now()-s.t)/1000;
+const sSt=s=>!S.cye||sAge(s)>10?'SINDATO':lvl(s.v,s.la,s.lw,s.hw,s.ha);
+const mSt=m=>{if(!S.cye)return'SINDATO';const a=lvl(m.tc,...MLIM.t),b=lvl(m.a,...MLIM.a);if(a==='FALLA'||b==='FALLA')return'FALLA';if(a!=='OK'||b!=='OK')return'ADVERTENCIA';return S.mining?'OK':'DETENIDO';};
+const RK={OK:0,DETENIDO:0,ADVERTENCIA:1,SINDATO:2,FALLA:3};
+const STN=x=>x==='SINDATO'?'SIN DATO':x;
+function modSt(k){if(!S.cye)return'SINDATO';let w=S.mining?'OK':'DETENIDO';for(const x of[...SEN.filter(s=>s.mod===k).map(sSt),...MOT.filter(m=>m.mod===k).map(mSt)])if(RK[x]>RK[w]&&x!=='DETENIDO'&&x!=='OK')w=x;return w;}
+const navOk=()=>S.cye&&!S.f.gnc;
+const lvlBad=()=>S.cye&&(sAge(SN.level)>2||sSt(SN.level)!=='OK'); // sin muestras nuevas o fuera de rango: la cámara es el respaldo
+// enclavamientos: sensor crítico fuera de alarma o sin datos por más de 10 s (regla NABC); los decide CyE
+const interlocks=()=>!S.cye?[]:[...SEN.filter(s=>s.hw!=null&&!s.byp&&(sSt(s)==='FALLA'||sSt(s)==='SINDATO')).map(s=>({n:s.name,why:sSt(s)==='SINDATO'?'Sin datos hace '+Math.round(sAge(s))+' s':'Fuera del límite de alarma ('+f(s.v,s.d)+' '+s.u+')',inh:s.inh})),
+  ...MOT.filter(m=>mSt(m)==='FALLA').map(m=>({n:'Motor '+m.n+' de '+MODN[m.mod],why:'Temperatura o corriente sobre la alarma',inh:MODN[m.mod].toLowerCase()}))];
+const fails=()=>interlocks().map(i=>i.n.charAt(0).toLowerCase()+i.n.slice(1)+': '+i.why.toLowerCase());
+function warns(){
+  if(!S.cye)return[];
+  const w=[...SEN.filter(s=>sSt(s)==='ADVERTENCIA').map(s=>[s.name+' cerca del límite ('+f(s.v,s.d)+' '+s.u+')','Vigila la tendencia; CyE detiene si pasa el límite.']),
+    ...MOT.filter(m=>mSt(m)==='ADVERTENCIA').map(m=>['Motor '+m.n+' de '+MODN[m.mod]+' cerca del límite','Vigila su temperatura y corriente.'])];
+  if(navOk()&&Math.abs(S.dy)>=15)w.unshift(['Desviación en planta de '+f(Math.abs(S.dy),0)+' cm','GNC propone una corrección: revísala en Control manual.']);
+  if(navOk()&&Math.abs(S.dz)>=15)w.unshift(['Desviación en perfil de '+f(Math.abs(S.dz),0)+' cm','GNC propone una corrección: revísala en Control manual.']);
+  if(S.f.gnc)w.unshift(['La pose no está llegando (GNC sin dato)','Hace '+Math.round((Date.now()-S.lastNav)/1000)+' s. Los valores de navegación están congelados.']);
+  if(S.f.lvl&&sAge(SN.level)<=10)w.unshift(['Llenado cámara de slurry sin muestras nuevas hace '+Math.round(sAge(SN.level))+' s','Mira la cámara de slurry (Propulsión y excavación) como respaldo. Si pasan 10 s, CyE detiene la máquina.']);
+  if(S.f.frz&&sAge(SN.water)<=10)w.unshift(['Presión agua de corte sin muestras nuevas hace '+Math.round(sAge(SN.water))+' s','Si pasan 10 s, CyE lo trata como sensor sin respuesta y detiene la máquina.']);
+  SEN.filter(s=>s.byp).forEach(s=>w.push(['Enclavamiento desactivado: '+s.name.toLowerCase(),'Aprobado por '+s.byp+'. Opera con precaución.']));
+  return w;
+}
+function gstate(){if(!S.cye)return'SIN';if(S.estop)return'PARO';if(interlocks().length)return'FALLA';if(warns().length)return'ADVERTENCIA';return S.mining?'EXCAVANDO':'LISTA';}
+const GNAME={LISTA:'LISTA',EXCAVANDO:'EXCAVANDO',ADVERTENCIA:'ADVERTENCIA',FALLA:'FALLA',PARO:'PARO DE EMERGENCIA',SIN:'SIN CONEXIÓN'};
+
+/* ---------- registro ---------- */
+function log(type,txt,cls=''){S.log.unshift({t:now(),type,txt,cls});S.log=S.log.slice(0,80);drawLog();}
+function drawLog(){$('log').innerHTML=S.log.map(e=>`<li class="${e.cls}"><time>${e.t}</time><em>${esc(e.type)}</em><span>${esc(e.txt)}</span></li>`).join('');}
+$('csv').onclick=async()=>{const csv='hora,tipo,evento\n'+S.log.map(e=>[e.t,e.type,'"'+e.txt.replace(/"/g,'""')+'"'].join(',')).join('\n');try{await navigator.clipboard.writeText(csv);$('csv').textContent='Copiado';}catch(e){$('csv').textContent='No se pudo copiar';}setTimeout(()=>$('csv').textContent='Copiar CSV',1800);};
+
+/* ---------- comandos (solicitudes a CyE) ---------- */
+function blockReason(cmd){
+  const g=gstate();
+  if(S.spect)return'Modo espectador: solo lectura.';
+  if(g==='SIN')return'Sin conexión con Control y Estados: comandos bloqueados. El botón físico de paro sigue disponible.';
+  if(g==='PARO'&&cmd!=='rearm')return'Paro de emergencia activo: primero completa el rearme seguro.';
+  if(g==='FALLA')return'Control y Estados detuvo la máquina por una falla. Los comandos vuelven cuando se normalice. El paro sigue disponible.';
+  if(cmd==='start'&&S.mining)return'La máquina ya está avanzando.';
+  if(cmd==='pause'&&!S.mining)return'La máquina no está avanzando.';
+  if(cmd==='pad'&&!navOk())return'Sin datos de navegación: no se puede corregir a ciegas.';
+  return'';
+}
+function request(cmd,label,apply){
+  const r=blockReason(cmd);if(r){$('why').textContent=r;return;}
+  if(S.pend)return;S.pend=cmd;drawAll();
+  log('Solicitud',label+' → enviada a Control y Estados');
+  setTimeout(()=>{
+    S.pend=null;
+    if(!S.cye){log('Sin respuesta',label+': se perdió la conexión','rej');drawAll();return;}
+    if(S.f.rej){setF('rej',0);const m='Control y Estados rechazó «'+label+'». Motivo: presión de agua en revisión (ejemplo).';log('Rechazado',m,'rej');$('why').textContent=m;drawAll();return;}
+    apply();log('Aceptado',label);$('why').textContent='';drawAll();
+  },500+Math.random()*400);
+}
+$('bStart').onclick=()=>request('start','Iniciar avance',()=>{S.mining=1;});
+$('bPause').onclick=()=>request('pause','Pausar',()=>{S.mining=0;});
+const PADN={up:'arriba',down:'abajo',left:'a la izquierda',right:'a la derecha'};
+function padCmd(d){request('pad','Corrección '+(d==='zero'?'volver a 0°':'0,5° '+PADN[d]),()=>{
+  if(d==='left')S.ty-=0.6;if(d==='right')S.ty+=0.6;if(d==='up')S.tz+=0.6;if(d==='down')S.tz-=0.6;if(d==='zero'){S.ty=0;S.tz=0;}});}
+$('pad').addEventListener('click',e=>{const d=e.target.dataset.d;if(d)padCmd(d);});
+addEventListener('keydown',e=>{const v=location.hash.slice(1)||'operacion';if(v!=='operacion')return;if(e.target.closest('input,select,textarea')||$('dlg').classList.contains('on'))return;const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(m){e.preventDefault();padCmd(m);}});
+$('bGnc').onclick=()=>{const p=S.gncProp;if(!p)return;request('pad','Corrección propuesta por GNC: '+p.txt,()=>{if(p.ax==='y')S.ty=-Math.sign(S.dy)*1.2;else S.tz=-Math.sign(S.dz)*1.2;});};
+// paro desde pantalla: va directo a CyE (sin pasar por GNC); muestra enviado → aceptado → confirmado
+$('estop').onclick=()=>{
+  if(S.spect||S.estop)return;
+  if(!S.cye){$('why').textContent='Sin conexión: el paro de pantalla no llega a CyE. Usa el botón físico.';log('Paro','Paro de pantalla no enviado: sin conexión. Usar botón físico.','rej');drawAll();return;}
+  S.estop=1;S.esStage='enviado';S.stopFrom='botón en pantalla';S.mining=0;log('Paro','Paro de emergencia desde la pantalla → enviado a Control y Estados','rej');drawAll();
+  setTimeout(()=>{S.esStage='aceptado';log('Paro','Control y Estados aceptó el paro','rej');drawAll();},350);
+  setTimeout(()=>{S.esStage='confirmado';log('Paro','Paro confirmado: motores detenidos','rej');drawAll();},1800);
+};
+$('simRel').onclick=()=>{S.latched=0;log('Hardware','Botón físico liberado (simulado)');drawAll();};
+
+/* ---------- diálogo ---------- */
+let dlgAct=null;
+function ask(t,p,ok,needName){$('dlgT').textContent=t;$('dlgP').textContent=p;$('dlgIn').style.display=needName?'block':'none';$('insp').value='';dlgAct=ok;$('dlg').classList.add('on');(needName?$('insp'):$('dlgOk')).focus();}
+$('dlgNo').onclick=()=>$('dlg').classList.remove('on');
+$('dlgOk').onclick=()=>{if($('dlgIn').style.display==='block'&&$('insp').value.trim().length<2){$('insp').focus();return;}$('dlg').classList.remove('on');dlgAct&&dlgAct($('insp').value.trim());};
+$('bRearm').onclick=()=>{const r=blockReason('rearm');if(r){$('why').textContent=r;return;}if(S.latched){$('why').textContent='Primero libera el botón físico (paso 1).';return;}
+  ask('Confirmar rearme','Revisa que la causa del paro esté resuelta. Al confirmar, Control y Estados rearma y la máquina queda LISTA, sin moverse.',()=>request('rearm','Rearme tras paro',()=>{S.estop=0;S.esStage='';S.stopFrom='';}));};
+$('io').addEventListener('click',e=>{const id=e.target.dataset.b;if(!id||S.spect)return;const s=SN[id];
+  if(s.byp){s.byp=null;log('Enclavamiento','Reactivado: '+s.name);drawAll();return;}
+  ask('Desactivar enclavamiento',`«${s.name}» dejará de detener la máquina al pasar su alarma. Solo con aprobación de un inspector de la competencia; CyE recibe la solicitud y decide.`,n=>{s.byp=n;log('Enclavamiento','Desactivado: '+s.name+'. Aprobó: '+n,'att');drawAll();},true);});
+
+/* ---------- escenarios ---------- */
+function setF(k,v){S.f[k]=v;const b=document.querySelector(`#sc2 [data-f="${k}"]`);if(b)b.setAttribute('aria-pressed',String(!!v));}
+function scenario(s){
+  S.scen=s;S.cye=1;S.estop=0;S.esStage='';S.latched=0;S.bagFault=0;SN.bag.v=8.4;S.mining=1;
+  if(Math.abs(S.dy)>=12)S.dy=3;S.ty=0.15;S.tz=-0.05;
+  if(s==='LISTA')S.mining=0;
+  if(s==='ADVERTENCIA'){S.dy=15.4;S.ty=0.5;}
+  if(s==='FALLA')S.bagFault=1;
+  if(s==='PARO'){S.estop=1;S.esStage='confirmado';S.latched=1;S.stopFrom='botón físico';S.mining=0;log('Paro','Botón físico de emergencia apretado','rej');}
+  if(s==='SIN')S.cye=0;else{S.lastT=Date.now();SEN.forEach(x=>x.t=Date.now());}
+  document.querySelectorAll('#sc1 button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===s)));
+  log('Escenario','Maqueta: escenario '+GNAME[s]);drawAll();
+}
+$('sc1').addEventListener('click',e=>{const s=e.target.dataset.s;if(s)scenario(s);});
+$('sc2').addEventListener('click',e=>{const k=e.target.dataset.f;if(!k)return;setF(k,S.f[k]?0:1);if(k==='gnc'&&S.f.gnc)S.lastNav=Date.now();if(k==='frz'&&!S.f.frz)SN.water.t=Date.now();if(k==='lvl'&&!S.f.lvl)SN.level.t=Date.now();drawAll();});
+$('spec').onclick=()=>{S.spect=S.spect?0:1;$('spec').setAttribute('aria-pressed',String(!!S.spect));document.body.classList.toggle('spect',!!S.spect);drawAll();};
+
+/* ---------- gráficos ---------- */
+function devChart(id,k){
+  const svg=$(id),W=svg.clientWidth||300,H=140,L=30,x0=30,X=m=>x0+m*(W-x0-8)/L,Y=v=>H/2-v*(H/2-12)/30;
+  let h=`<rect x="${x0}" y="${Y(15)}" width="${W-x0-8}" height="${Y(-15)-Y(15)}" fill="#E8E9F1"/>`;
+  for(const v of[30,15,0,-15,-30])h+=`<path d="M${x0} ${Y(v)}H${W-8}" stroke="${v===0?'#010D63':'#DADADA'}" stroke-dasharray="${v===0?'5 4':''}"/><text x="${x0-4}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#010D63" font-family="Blinker">${v}</text>`;
+  for(const m of[2,14,22])h+=`<path d="M${X(m)} 4V${H-4}" stroke="#B3B6BF"/>`;
+  const pts=S.path.map(p=>`${X(p[0]).toFixed(1)},${Y(Math.max(-30,Math.min(30,p[k]))).toFixed(1)}`).join(' ');
+  const cur=k===1?S.dy:S.dz,warn=Math.abs(cur)>=15;
+  h+=`<polyline points="${pts}" fill="none" stroke="#010D63" stroke-width="2.5"/>`;
+  const cx=X(S.chain),cy=Y(Math.max(-30,Math.min(30,cur)));
+  h+=`<rect x="${cx-6}" y="${cy-6}" width="12" height="12" fill="${warn?'#EF8B01':'#010D63'}" stroke="#fff" stroke-width="2"/>`;
+  h+=`<text x="${W-10}" y="${H-3}" font-size="11" text-anchor="end" fill="#010D63" font-family="Blinker">cm · 0 a 30 m</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+}
+const roCh=new ResizeObserver(()=>{devChart('chY',1);devChart('chZ',2);});roCh.observe($('chY'));roCh.observe($('chZ'));
+const exitPred=()=>{const r=30-S.chain;return[S.dy+S.ty*r,S.dz+S.tz*r];};
+function drawExit(){
+  const [ey,ez]=exitPred(),c=110,k=1.6,d=Math.hypot(ey,ez);
+  let h=`<circle cx="${c}" cy="${c}" r="${50*k}" fill="none" stroke="#010D63" stroke-width="2"/><circle cx="${c}" cy="${c}" r="${25*k}" fill="#E8E9F1" stroke="#B3B6BF"/><circle cx="${c}" cy="${c}" r="${15*k}" fill="none" stroke="#010D63" stroke-dasharray="4 3"/>`;
+  h+=`<path d="M${c-6} ${c}H${c+6}M${c} ${c-6}V${c+6}" stroke="#010D63" stroke-width="2"/>`;
+  h+=`<text x="${c}" y="${c-50*k-6}" font-size="12" text-anchor="middle" fill="#010D63" font-family="Blinker" font-weight="700">límite 50 cm</text><text x="${c+15*k+3}" y="${c+4}" font-size="11" fill="#010D63" font-family="Blinker">15</text>`;
+  const px=c+Math.max(-68,Math.min(68,ey))*k,py=c-Math.max(-68,Math.min(68,ez))*k;
+  h+=`<rect x="${px-7}" y="${py-7}" width="14" height="14" fill="${d>15?'#EF8B01':'#010D63'}" stroke="#fff" stroke-width="2"/>`;
+  $('exitSvg').innerHTML=h;
+  $('exitTxt').innerHTML=`Saldría a <b>${f(d,0)} cm</b> del eje (${f(ey,0)} cm en planta, ${f(ez,0)} cm en perfil). ${d>50?'<b class="att">Fuera del límite de 50 cm: se penaliza en distancia.</b>':d>15?'<b class="att">Fuera del margen de 15 cm de GNC.</b>':'Dentro del margen de 15 cm de GNC.'} Círculo gris: sección del túnel.`;
+}
+function slurrySvg(){const lv=Math.max(0,Math.min(100,S.slurry)),y=170-lv*1.5;let w='';for(let x=40;x<=280;x+=20)w+=` ${x},${(y+Math.sin(x/23+Date.now()/700)*3).toFixed(1)}`;
+  let h='<rect width="320" height="180" fill="#111"/><path d="M40 10 V170 H280 V10" fill="none" stroke="#B3B6BF" stroke-width="3"/>';
+  h+=`<polygon points="40,170${w} 280,170" fill="#6B5E52"/>`;
+  for(const m of[25,50,75]){const my=170-m*1.5;h+=`<line x1="40" y1="${my}" x2="58" y2="${my}" stroke="#fff" stroke-width="2"/><text x="62" y="${my+4}" fill="#fff" font-size="11" font-family="Blinker">${m} %</text>`;}
+  return h;}
+function camSvg(){let h='<rect width="320" height="180" fill="#111"/>';for(let i=0;i<7;i++){const q=Math.pow(.62,i);h+=`<ellipse cx="160" cy="92" rx="${170*q}" ry="${110*q}" fill="none" stroke="#DADADA" stroke-opacity="${.8-i*.1}" stroke-width="${6*q+.6}"/>`;}return h;}
+
+/* ---------- lecturas y barras ---------- */
+function bar(name,v,u,d,la,lw,hw,ha,st){
+  const lo=la!=null?la-(lw-la)*2:0,hi=ha!=null?ha+(ha-hw)*.6:Math.max(1,v*1.6),P=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100));
+  let z='';if(hw!=null)z+=`<u style="left:${P(hw)}%;right:${100-P(ha)}%"></u><s style="left:${P(ha)}%;right:0"></s>`;if(lw!=null)z+=`<s style="left:0;right:${100-P(la)}%"></s><u style="left:${P(la)}%;right:${100-P(lw)}%"></u>`;
+  const nd=st==='SINDATO';
+  return`<div class="bar ${st}"><span>${name}</span><b>${nd?'SIN DATO':f(v,d)+' '+u}${st==='ADVERTENCIA'||st==='FALLA'?' · '+st:''}</b><div class="t">${z}${nd?'':`<i style="left:calc(${P(v)}% - 2px)"></i>`}</div></div>`;
+}
+const roRow=(k,v,u,st='',x='')=>`<div class="${st}"><dt>${k}</dt><dd>${v}${u&&v!=='—'?`<small>${u}</small>`:''}</dd><span class="x">${x}</span></div>`;
+function poseRo(){const ok=navOk();const p=[['Chainage','m',S.chain,3],['Easting','m',S.chain+0.002,3],['Northing','m',S.dy/100,3],['Elevación','m',-4+S.dz/100,3],['Roll','°',S.roll,2],['Pitch','°',S.pitch,2],['Heading','°',S.heading,2]];return p.map(([k,u,v,d])=>roRow(k,ok?f(v,d):'—',u,ok?'':'SINDATO')).join('');}
+
+/* ---------- vistas ---------- */
+const VIEWS=['operacion','navegacion','excavacion','direccion','seguridad','vista-3d','inicio'];
+const curView=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'operacion';
+function route(){const v=curView();VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));drawAll();}
+addEventListener('hashchange',route);
+$('mods').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)location.hash=b.dataset.m==='dir'?'direccion':'excavacion';});
+
+function drawAll(){
+  const g=gstate(),T=Date.now(),il=interlocks(),wn=warns(),secs=Math.round((T-S.lastT)/1000),v=curView();
+  // barra superior (del panel antiguo: minando / energía / enlace / último dato)
+  const tb=[['Minando',S.cye?(S.mining&&!S.estop?'Sí':'No'):'—',''],['Energía',S.cye?'Energizada':'—',S.cye?'':'off'],['Enlace',S.cye?'En vivo · '+Math.round(38+Math.random()*12)+' ms':'Caído',S.cye?'':'bad'],['Último dato',S.cye?(T-S.lastT<1000?'Ahora':'Hace '+secs+' s'):'Hace '+secs+' s',S.cye?'':'off'],['Operación',pad(S.opT/3600)+':'+pad(S.opT%3600/60)+':'+pad(S.opT%60),''],['Origen','Simulación','sim']];
+  $('tb').innerHTML=tb.map(([k,x,c])=>`<div><small>${k}</small><b class="${c}">${x}</b></div>`).join('');
+  // franja
+  $('strip').className='strip s-'+g;document.body.classList.toggle('alarm',g==='FALLA'||g==='PARO');
+  $('gst').textContent=GNAME[g];
+  let what,doo;
+  if(g==='SIN'){what='No llegan datos de la máquina hace '+secs+' s.';doo='Los valores están atenuados y muestran el último dato. Reconectando… Si hace falta, usa el botón físico de paro.';}
+  else if(g==='PARO'){what={enviado:'Paro solicitado a Control y Estados…',aceptado:'Paro aceptado por Control y Estados. Esperando confirmación de que los motores se detuvieron…',confirmado:'Paro confirmado ('+S.stopFrom+'): motores detenidos.'}[S.esStage]||'Paro de emergencia activo.';doo=S.esStage==='confirmado'?'Para rearmar: libera el botón físico y confirma el rearme en pantalla.':'No se ha confirmado que la máquina esté detenida.';}
+  else if(g==='FALLA'){what='Control y Estados detuvo la máquina: '+fails().join('; ')+'.';doo=interlocks().some(i=>i.n===SN.level.name)?'Comandos bloqueados. Mira el llenado en la cámara de slurry (Propulsión y excavación), que es el respaldo de este sensor.':'Comandos bloqueados hasta que se normalice. Revisa Seguridad y CyE.';}
+  else if(g==='ADVERTENCIA'){what=wn[0][0]+'. La máquina sigue.';doo=wn[0][1]+(wn.length>1?' Hay '+(wn.length-1)+' advertencia(s) más.':'');}
+  else if(g==='EXCAVANDO'){what='Avance estable a '+f(S.adv)+' cm/min.';doo='No tienes que hacer nada.';}
+  else{what='Todo en orden. Máquina detenida.';doo='Puedes iniciar el avance.';}
+  $('gwhat').textContent=what;$('gdo').textContent=doo;
+  const also=[S.f.cam&&'cámara sin imagen',S.f.hist&&'histórico caído (los datos no se guardan; las alertas siguen)',S.f.nabc&&'envío a NABC caído'].filter(Boolean);
+  $('galso').textContent=also.length&&g!=='SIN'?'Además: '+also.join(' · '):'';
+  $('gfacts').innerHTML=`<span>Fallas ${il.length}</span><span>Advertencias ${wn.length}</span>`;
+  $('views').classList.toggle('dim',g==='SIN');
+  const navStale=S.f.gnc&&S.cye;
+  ['cAv','cDev','cExit','cPose','cPose3'].forEach(id=>$(id).classList.toggle('stale',navStale));
+  ['tAv','tPose','tPose3'].forEach(id=>{$(id).textContent=navStale||!S.cye?'GNC · sin dato':id==='tAv'?'GNC · cuerda':'GNC';$(id).className='tag'+(navStale||!S.cye?' sd':'');});
+  document.querySelectorAll('.ndT').forEach(e=>e.textContent=hms(new Date(S.lastNav)));
+
+  // reglas NABC (se calculan siempre; se muestran en Navegación y resumen en Operación)
+  const tAge=(T-S.nabcT)/1000,[ey,ez]=exitPred(),ed=Math.hypot(ey,ez),turn=Math.abs(S.heading),tOk=!S.f.nabc&&S.cye&&tAge<=10;
+  const R=[
+    ['Telemetría a 0,1 Hz o más','Último envío hace '+Math.round(tAge)+' s (uno cada 10 s)',tOk?'':'att',tOk?'CUMPLE':'ATENCIÓN'],
+    ['Pose 6DOF reportada siempre',navOk()?'Llegando':'No llega hace '+Math.round((T-S.lastNav)/1000)+' s',navOk()?'':'att',navOk()?'CUMPLE':'ATENCIÓN'],
+    ['Corona a más de 0,5 m','Corona a '+f(4-0.25-S.dz/100,2)+' m de profundidad','','CUMPLE'],
+    ['Giro de 5° pasados los 10 m',turn>=5?'Giro completado':S.chain<14?'Empieza a los 14 m (supuesto)':'En curso: '+f(turn)+'° de 5°',turn>=5?'':'pend',turn>=5?'CUMPLE':'PENDIENTE'],
+    ['Salida a menos de 0,5 m del eje','Prevista a '+f(ed,0)+' cm del eje',ed>50?'att':'pend',ed>50?'ATENCIÓN':'EN CAMINO'],
+  ];
+  const nAtt=R.filter(r=>r[2]==='att').length;
+  $('rsum').className='rsum'+(nAtt?' att':'');
+  $('rsum').innerHTML=`<span><b>Reglas NABC:</b> ${(n=>n+(n===1?' cumple':' cumplen'))(R.filter(r=>r[3]==='CUMPLE').length)}, ${R.filter(r=>r[2]==='pend').length} en curso${nAtt?', <b>'+nAtt+(nAtt===1?' requiere':' requieren')+' atención</b>':''}</span><a href="#navegacion">Ver reglas</a>`;
+
+  if(v==='operacion'){
+    const segs=[];for(let i=0;i<30;i++){const c=i<Math.floor(S.chain)?'d':i===Math.floor(S.chain)?'c':'';segs.push(`<i class="${c}" ${c==='c'?`style="--p:${((S.chain%1)*100).toFixed(0)}%"`:''}></i>`);}
+    $('segs').innerHTML=segs.join('');
+    const ph=S.chain<2?0:S.chain<14?1:S.chain<22?2:3;[...$('phases').children].forEach((d,i)=>d.classList.toggle('on',i===ph));
+    $('ch').textContent=f(S.chain,1);$('vel').textContent=S.cye&&S.mining?f(S.adv)+' cm/min':'0 cm/min';
+    const mins=(30-S.chain)*100/Math.max(S.adv,0.01);$('eta').textContent=S.mining&&S.cye?(mins>120?Math.floor(mins/60)+' h '+pad(mins%60)+' min':Math.round(mins)+' min'):'—';
+    $('fase').textContent=['Lanzamiento','Crucero','Giro de 5°','Salida'][ph];
+    const dv=(x,id)=>{$(id).textContent=f(Math.abs(x),1)+' cm';$(id).className=Math.abs(x)>=15&&navOk()?'att':'';};
+    dv(S.dy,'dy');dv(S.dz,'dz');
+    $('dyd').textContent=S.dy>=0?'a la derecha':'a la izquierda';$('dzd').textContent=S.dz>=0?'arriba':'abajo';
+    $('dyt').textContent=navOk()?'tendencia '+(S.ty>=0?'↗ ':'↘ ')+f(S.ty,2)+' cm/m':'';$('dzt').textContent=navOk()?'tendencia '+(S.tz>=0?'↗ ':'↘ ')+f(S.tz,2)+' cm/m':'';
+    devChart('chY',1);devChart('chZ',2);drawExit();
+    // módulos
+    $('mods').innerHTML=MODS.map(([k,n])=>{const st=modSt(k),ms=MOT.filter(m=>m.mod===k),ss=SEN.filter(s=>s.mod===k);const key=ss.find(s=>sSt(s)!=='OK')||ss[0];
+      return`<button class="mod ${st}" data-m="${k}"><h3>${n}</h3><span class="ms">${STN(st)}</span><div class="mots">${ms.length?ms.map(m=>`<span class="mot ${mSt(m)}" title="${STN(mSt(m))}">${m.n}</span>`).join(''):'<span class="sm">Sin motor</span>'}</div><div class="kv">${key.name}: <b>${sSt(key)==='SINDATO'?'—':f(key.v,key.d)+' '+key.u}</b>${k==='muck'?'<br><span class="tbc">motores por confirmar</span>':''}</div></button>`;}).join('');
+    // control
+    const msgBlock=blockReason('start');
+    const cm=$('ctlmsg');
+    if(g==='SIN'){cm.className='ctlmsg bad';cm.textContent='Sin conexión: comandos bloqueados. El paro físico sigue disponible.';}
+    else if(g==='PARO'){cm.className='ctlmsg bad';cm.textContent='Paro activo: comandos bloqueados. Sigue los pasos de rearme de abajo.';}
+    else if(g==='FALLA'){cm.className='ctlmsg bad';cm.textContent='Falla: Control y Estados bloqueó los comandos. El paro sigue disponible.';}
+    else if(S.gncProp){cm.className='ctlmsg att';cm.textContent='GNC propone una corrección (abajo).';}
+    else{cm.className='ctlmsg';cm.textContent=S.mining?'Avanzando. Puedes pausar o corregir con la cruceta.':'Lista. Puedes iniciar el avance.';}
+    for(const[id,c]of[['bStart','start'],['bPause','pause']]){const r=blockReason(c);$(id).disabled=!!r;$(id).classList.toggle('pend',S.pend===c);}
+    const pr=blockReason('pad');document.querySelectorAll('#pad button').forEach(b=>b.disabled=!!pr);$('bGnc').disabled=!!pr;
+    if(['SIN','FALLA','PARO'].includes(g))$('why').textContent='';
+    $('rearm').classList.toggle('on',g==='PARO');
+    const done=(S.esStage==='confirmado'&&!S.latched?1:0);
+    $('rN').textContent=done;
+    $('r1').classList.toggle('ok',!S.latched);$('r1s').textContent=S.latched?'ENCLAVADO':'LIBERADO';$('r1s').className='chip '+(S.latched?'r':'n');$('simRel').style.display=S.latched?'':'none';
+    $('bRearm').disabled=!!S.latched||!!S.pend||S.esStage!=='confirmado';
+    $('rNext').textContent='Siguiente paso: '+(S.esStage!=='confirmado'?'esperar que se confirme el paro.':S.latched?'liberar el botón físico en la estación.':'presionar Rearmar y confirmar.');
+  }
+  S.gncProp=!navOk()?null:Math.abs(S.dy)>=15?{ax:'y',txt:'1,0° '+(S.dy>0?'a la izquierda':'a la derecha')}:Math.abs(S.dz)>=15?{ax:'z',txt:'1,0° '+(S.dz>0?'hacia abajo':'hacia arriba')}:null;
+  $('gnc').classList.toggle('on',!!S.gncProp);if(S.gncProp)$('gncTxt').textContent='Desviación de '+f(Math.abs(S.gncProp.ax==='y'?S.dy:S.dz),0)+' cm (llegó a 15 cm). Corrección sugerida: '+S.gncProp.txt+'.';
+
+  if(v==='navegacion'){
+    $('pose').innerHTML=poseRo();
+    $('rules').innerHTML=R.map(([n,d,c,l])=>`<li class="${c}"><span><strong>${n}</strong><br>${d}</span><b>${l}</b></li>`).join('');
+    const ns=x=>navOk()?(x>=15?'ADVERTENCIA':'OK'):'SINDATO';
+    $('navBars').innerHTML=bar('Desviación en planta',Math.abs(S.dy),'cm',1,null,null,15,50,ns(Math.abs(S.dy)))+bar('Desviación en perfil',Math.abs(S.dz),'cm',1,null,null,15,50,ns(Math.abs(S.dz)))+bar('Salida prevista (error al objetivo)',ed,'cm',0,null,null,15,50,ns(ed));
+  }
+  if(v==='vista-3d')$('pose3').innerHTML=poseRo();
+  if(v==='excavacion'){
+    $('excGrid').innerHTML=['cab','pro','muck','cas'].map(k=>{const st=modSt(k),ms=MOT.filter(m=>m.mod===k);
+      return`<div class="card c3"><div class="hd"><h2>${MODN[k]}</h2><span class="chip ${st==='FALLA'?'r':st==='ADVERTENCIA'?'o':st==='SINDATO'||st==='DETENIDO'?'g':'n'}">${STN(st)}</span></div>`+
+      `<dl class="ro">${SEN.filter(s=>s.mod===k).map(s=>{const x=sSt(s);return roRow(s.name,x==='SINDATO'?'—':f(s.v,s.d),s.u,x,x==='OK'?'':`<span class="chip ${x==='FALLA'?'r':x==='ADVERTENCIA'?'o':'g'}">${STN(x)}</span>`);}).join('')}</dl>`+
+      (ms.length?`<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Motor</th><th>Temperatura</th><th>Corriente</th><th>Estado</th></tr></thead><tbody>${ms.map(m=>{const x=mSt(m);return`<tr><td><b>${m.n}</b></td><td class="n">${S.cye?f(m.tc,0)+' °C':'—'}</td><td class="n">${S.cye?f(m.a,1)+' A':'—'}</td><td><span class="chip ${x==='FALLA'?'r':x==='ADVERTENCIA'?'o':x==='OK'?'n':'g'}">${STN(x)}</span></td></tr>`;}).join('')}</tbody></table></div><p class="sm" style="margin:6px 0 0">Límites de ejemplo: temperatura aviso 65 °C, alarma 75 °C; corriente aviso 24 A, alarma 30 A.</p>`:'')+
+      (k==='muck'?'<p class="sm">Número de motores y datos de muck removal: <span class="tbc">por confirmar</span> (la extracción pasa de succión a paletas con poleas).</p>':'')+
+      (k==='cab'?`<div class="cam${!S.cye?' off':''}${lvlBad()?' bk':''}"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">${slurrySvg()}</svg><div class="ov"><span>CÁMARA SLURRY · CABEZAL</span><span>${now()}</span></div>${lvlBad()?'<div class="bkl">Respaldo del sensor de llenado</div>':''}<div class="lost">SIN IMAGEN</div></div><p class="sm">Cámara dentro de la cámara de slurry: respaldo visual si falla el sensor de llenado. Marcas de nivel en la pared: <span class="tbc">por confirmar</span></p>`:'')+
+      (k==='cas'?`<div class="cam${S.f.cam||!S.cye?' off':''}"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">${camSvg()}</svg><div class="ov"><span>CÁMARA CASING</span><span>${now()}</span></div><div class="lost">SIN IMAGEN<br>último cuadro a las ${hms(new Date(S.camT))}</div></div>`:'')+
+      '</div>';}).join('');
+  }
+  if(v==='direccion'){
+    $('dirRo').innerHTML=SEN.filter(s=>s.mod==='dir').map(s=>{const x=sSt(s);return roRow(s.name,x==='SINDATO'?'—':f(s.v,s.d),s.u,x);}).join('')+MOT.filter(m=>m.mod==='dir').map(m=>{const x=mSt(m);return roRow('Motor '+m.n+' · temperatura',S.cye?f(m.tc,0):'—','°C',x);}).join('');
+    $('hd2').textContent=f(turn);$('hdv').textContent=f(turn)+'°';$('hdi').style.left=`calc(${Math.min(100,turn/6*100)}% - 2px)`;
+    $('turnTxt').textContent=S.chain<10?'La regla aplica pasados los 10 m.':turn>=5?'Giro de 5° cumplido.':'Tramo del giro previsto entre 14 y 22 m (supuesto).';
+  }
+  if(v==='seguridad'){
+    $('esBig').textContent=S.estop?'ACTIVO':'LIBERADO';$('esBig').className='big2'+(S.estop?' r':'');
+    const ioOk=SEN.filter(s=>s.hw!=null).every(s=>sSt(s)!=='SINDATO');
+    $('safRo').innerHTML=roRow('Botón físico',S.latched?'Enclavado':'Liberado','',S.latched?'FALLA':'')+roRow('IO crítico',S.cye?(ioOk?'OK':'Sin dato'):'—','',ioOk?'':'SINDATO')+roRow('Silencio del enlace',f((T-S.lastT)/1000,1),'s',S.cye?'':'SINDATO');
+    $('ilN').textContent=il.length;
+    $('ilist').innerHTML=il.length?il.map(i=>`<li><b>${esc(i.n)}</b><span>${esc(i.why)}</span><br><span><b style="display:inline;font:700 14px Blinker;text-transform:none">Inhibe:</b> ${esc(i.inh)}</span></li>`).join(''):'<li class="ok"><b>Sin enclavamientos activos</b></li>';
+    const pend=S.estop?[S.esStage==='confirmado'?null:'Esperar confirmación del paro',S.latched?'1 · Liberar el botón físico':null,'2 · Rearmar en pantalla'].filter(Boolean):[];
+    $('rlist').innerHTML=pend.length?pend.map(p=>`<li><b>${p}</b></li>`).join(''):'<li class="ok"><b>Sin acciones pendientes</b></li>';
+    const L=[['Control y Estados',S.cye,S.cye?'En vivo':'Caído hace '+secs+' s'],['GNC (pose)',navOk(),navOk()?'Llegando':'Sin dato'],['Cámara del casing',!S.f.cam&&S.cye,S.f.cam?'Sin imagen':'Normal'],['Cámara de slurry',S.cye,'Normal'],['Histórico',!S.f.hist,S.f.hist?'Caído: no se guardan datos':'Guardando'],['Envío a NABC',!S.f.nabc&&S.cye,'Último hace '+Math.round(tAge)+' s']];
+    $('links').innerHTML=L.map(([n,ok,d])=>`<li class="${ok?'':'att'}"><span><strong>${n}</strong><br>${d}</span><b>${ok?'OK':'ATENCIÓN'}</b></li>`).join('');
+    const AL=[...fails().map(x=>['FALLA','Control y Estados',x]),...wn.map(x=>['ADVERTENCIA','Interfaz',x[0]]),...also.map(x=>['AVISO','Interfaz',x])];
+    if(!S.cye)AL.unshift(['FALLA','Interfaz','Sin conexión con Control y Estados']);
+    $('alN').textContent=AL.length?AL.length+' activas':'';
+    $('alerts').innerHTML=AL.length?AL.map(([t,o,x])=>`<li class="${t==='FALLA'?'rej':'att'}"><time>${now()}</time><em>${t}</em><span>${esc(x)} · origen: ${o}</span></li>`).join(''):'<li><span></span><em>OK</em><span>Sin alertas activas</span></li>';
+    $('io').tBodies[0].innerHTML=SEN.filter(s=>s.hw!=null).map(s=>{const st=sSt(s);return`<tr><td><b>${s.name}</b></td><td>${MODN[s.mod]}</td><td class="n">${st==='SINDATO'?'—':f(s.v,s.d)+' '+s.u}</td><td>${[s.la,s.lw,s.hw,s.ha].map(x=>x==null?'—':f(x,s.d)).join(' · ')} ${s.u}</td><td><span class="chip ${st==='FALLA'?'r':st==='ADVERTENCIA'?'o':st==='SINDATO'?'g':'n'}">${STN(st)}${st==='SINDATO'&&S.cye?' · '+Math.round(sAge(s))+' s':''}</span></td><td>${S.spect?(s.byp?'Desactivado':'Activo'):`<button class="ilk${s.byp?' byp':''}" data-b="${s.id}">${s.byp?'Desactivado · reactivar':'Activo · desactivar'}</button>`}</td></tr>`;}).join('');
+  }
+}
+
+/* ---------- simulación ---------- */
+function tick(){
+  const T=Date.now(),dt=.5*(S.f.spd?600:1);
+  if(S.cye){
+    S.lastT=T;
+    const run=S.mining&&!S.estop;
+    S.slurry+=((run?40+8*Math.sin(T/120000):24)-S.slurry)*Math.min(1,.02*(S.f.spd?40:1));
+    for(const s of SEN){
+      if(s.id==='water'&&S.f.frz)continue; // sensor congelado: no llegan muestras nuevas
+      if(s.id==='level'&&S.f.lvl)continue; // sensor de llenado falla: la cámara de slurry es el respaldo
+      let tg=s.nom;
+      if(s.id==='rpm')tg=run?42:0;if(s.id==='thrust')tg=run?18:0;if(s.id==='line')tg=run?2.2:.3;
+      if(s.id==='bag')tg=S.bagFault?4.8:8.4;
+      if(s.id==='level')tg=S.slurry+jit(.6);
+      if(s.id==='stretch')tg=2.2+S.chain%5*.12;
+      if(s.id==='w1')tg=1.2+S.ty*2;if(s.id==='w2')tg=.6+Math.abs(S.tz)*2;
+      s.v+=(tg-s.v)*.3+(['level','stretch','w1','w2'].includes(s.id)?0:jit((s.hw||10)*.01));if(s.la==null)s.v=Math.max(0,s.v);s.t=T;}
+    for(const m of MOT){const i=+m.id.slice(1),tg=run?(m.mod==='muck'?40:46+i%3*3):32;m.tc+=(tg-m.tc)*.05+jit(.3);m.a+=((run?14+i%2*2:.5)-m.a)*.3+jit(.4);}
+    // CyE detiene la máquina ante cualquier enclavamiento
+    if(interlocks().length&&S.mining){S.mining=0;log('CyE','Máquina detenida por Control y Estados: '+fails().join('; '),'rej');}
+    if(run){
+      S.opT+=dt;S.adv+=(2.4-S.adv)*.3+jit(.15);
+      if(!S.f.gnc){
+        const dc=S.adv/100/60*dt;S.chain=Math.min(30,S.chain+dc);
+        S.dy+=S.ty*dc+jit(.05);S.dz+=S.tz*dc+jit(.05);
+        S.ty+=(-S.dy*0.004)*dc;S.tz+=(-S.dz*0.004)*dc;
+        if(S.chain>=14&&S.chain<=22)S.heading=(S.chain-14)/8*5;else if(S.chain>22)S.heading=5;
+        S.roll=.3+jit(.2);S.pitch=-.4+jit(.2);
+        const l=S.path[S.path.length-1];if(S.chain-l[0]>.1)S.path.push([S.chain,S.dy,S.dz]);else{l[1]=S.dy;l[2]=S.dz;}
+        S.lastNav=T;
+      }
+    }else{S.adv+=(0-S.adv)*.4;if(!S.f.gnc)S.lastNav=T;}
+    if(!S.f.nabc&&T-S.nabcT>=10000)S.nabcT=T;
+    if(!S.f.cam)S.camT=T;
+  }
+  drawAll();
+}
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({scen:S.scen,f:S.f,spect:S.spect}));
+function start(d){
+  S.log=[{t:now(),type:'Aceptado',txt:'Iniciar avance',cls:''},{t:now(),type:'Sistema',txt:'Conexión con Control y Estados establecida',cls:''}];drawLog();
+  if(d&&d.f)for(const k in d.f)if(k in S.f)setF(k,d.f[k]);
+  if(d&&d.spect)$('spec').click();
+  document.querySelectorAll('#sc1 button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s==='EXCAVANDO')));
+  route();
+  if(d&&d.scen&&d.scen!=='EXCAVANDO')scenario(d.scen);
+  setInterval(tick,500);tick();
+}
+hot?hot.ready(start):start();
+}
+</script>
+</body>
+</html>

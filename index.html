@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panel del operador BICHO</title>
-<meta name="claude:search" content="Maqueta interactiva de la interfaz de operación de una tuneladora pequeña, con datos simulados. Una franja de estado global (lista, excavando, advertencia, falla, paro de emergencia, sin conexión) dice qué pasó y qué hacer; muestra avance en 30 segmentos, desviación en planta y perfil, salida prevista, estado por módulo y motor, controles manuales con cruceta, enclavamientos, rearme en dos pasos y registro de eventos. Tema claro, formas rectas y barras lineales, estilo de panel industrial ISA-101.">
+<meta name="claude:search" content="Maqueta interactiva de la interfaz de operación de una tuneladora pequeña, con datos simulados. Una franja de estado global (lista, excavando, advertencia, falla, paro de emergencia, sin conexión) dice qué pasó y qué hacer; muestra avance en 30 segmentos, desviación en planta y perfil, salida prevista, estado por módulo y motor, controles manuales con cruceta, enclavamientos, rearme en dos pasos y registro de eventos. Tema claro, bordes redondeados y barras lineales, estilo de panel industrial ISA-101.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Blinker:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -201,13 +201,6 @@ td.n{font-family:"Russo One";white-space:nowrap}
 .ilist li.ok{border-color:var(--navy)}
 
 /* camera */
-.cam{position:relative;background:#111;aspect-ratio:16/9;max-height:280px;width:100%;margin-top:6px}
-.cam svg{display:block;width:100%;height:100%}
-.cam .ov{position:absolute;left:10px;right:10px;top:8px;display:flex;justify-content:space-between;color:#fff;font:400 13px "Russo One"}
-.cam .lost{position:absolute;inset:0;display:none;place-items:center;background:var(--steel);color:var(--navy);text-align:center;font-weight:700;padding:10px}
-.cam.off .lost{display:grid}
-.cam.bk{outline:4px solid var(--or)}
-.cam .bkl{position:absolute;left:10px;bottom:8px;background:var(--or);color:var(--navy);font:400 13px "Russo One",sans-serif;text-transform:uppercase;padding:3px 8px}
 
 /* 3D + inicio */
 .ph{border:2px dashed var(--steel);background:var(--w);min-height:360px;display:grid;place-items:center;text-align:center;padding:24px}
@@ -254,10 +247,299 @@ body.spect .ro-only{display:inline-block}
   table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--gl)}table.stack td{border:0;padding:3px 0 3px 8em;display:flow-root}table.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-weight:700;font-family:Blinker}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Revisión visual: controles primero, lectura tranquila y superficies suaves. */
+:root{--fog:#f3f5f9;--gl:#e3e7ee;--steel:#a5adbd}
+body{font-size:16px;color:#172344}
+h1,h2,h3,.ru{font-family:Blinker,system-ui,sans-serif;text-transform:none;font-weight:700;letter-spacing:0;line-height:1.2}
+h2{font-size:18px}
+.top{position:sticky;top:0;z-index:25;padding-top:12px;padding-bottom:12px;gap:12px 24px}
+.top .logo{height:28px}.ttl div b{font-family:Blinker,system-ui,sans-serif;font-weight:700;text-transform:none;font-size:17px}.ttl div span{font-size:12px}
+.tb{gap:8px 14px}.tb b{font-family:Blinker,system-ui,sans-serif;border:0;padding:0;text-transform:none;font-size:15px;font-weight:600}.tb small{font-size:10px;letter-spacing:.06em}.tb b.sim{border:1px dashed #8c96be;padding:2px 6px;border-radius:5px}
+.estop{border-radius:12px;background:#c8102e;border:3px solid #fff;min-height:64px;padding:14px 22px;box-shadow:0 0 0 3px #c8102e;font-size:19px}
+.strip{padding-top:18px;padding-bottom:18px;border-bottom:0;gap:12px 24px}.strip .st{font-family:Blinker,system-ui,sans-serif;font-size:34px;font-weight:800}.strip .what{font-size:17px}.strip .do{color:inherit;opacity:.8}.facts span{border-radius:20px;border-color:#d6dce8;font-size:13px;padding:5px 12px}
+.tabs{gap:4px;overflow-x:auto}.tabs a{font-family:Blinker,system-ui,sans-serif;font-size:15px;font-weight:700;text-transform:none;border-radius:8px 8px 0 0}.tabs a.on{background:#edf1fa}
+.view{padding-top:24px}.g6{gap:20px}.card{border-radius:16px;border:1px solid #e3e7ee;padding:20px;box-shadow:0 3px 12px #17234404}.hd{margin-bottom:16px}.tag,.tbc,.chip{border-radius:6px;font-family:Blinker,system-ui,sans-serif;font-weight:600}.tag,.tbc{font-size:12px;color:#596580;border-color:#d6dce8}.tbc{white-space:normal}
+#manual-control{border:2px solid #04137a;background:#f7f9ff;box-shadow:0 6px 24px #010d6310;}
+#manual-control h2{font-size:23px;color:var(--navy)}
+.btn{border-radius:10px;font-family:Blinker,system-ui,sans-serif;text-transform:none;font-weight:700;font-size:17px}.spec{border-radius:8px;font-size:14px}.ctlmsg{border-radius:10px;padding:12px;line-height:1.45}.pad{grid-template-columns:repeat(3,60px);grid-template-rows:repeat(3,60px);gap:6px;margin:22px auto 14px}.pad button{border-radius:12px;border:1px solid #c5cde0;background:#fff;font-size:22px}.pad button:hover:enabled{background:#e7edff;border-color:var(--navy)}.pad .c{font-family:Blinker,system-ui,sans-serif;font-size:16px}.gnc,.rearm,.rsum,.rules li,.nd{border-radius:10px}.rsum{font-size:13px}.big{font-size:60px}.kpis b,.ro dd{font-family:Blinker,system-ui,sans-serif;font-weight:700}.kpis div span,.ro dt{color:#596580}.segs i{border-radius:3px;height:14px}.mods button{border-radius:10px}.sim-container{border-radius:16px;overflow:hidden}.dlg>div{border-radius:16px}
+.scen{margin-top:8px}.scen summary{cursor:pointer;color:#596580;font-weight:600;padding:14px 2px;font-size:14px}.scen .card{border:1px solid var(--gl);box-shadow:none}.sb button{border-radius:8px}
+@media(max-width:1100px){.top{position:static}.pad{margin-top:16px}#manual-control .ctlrow{max-width:520px;margin:auto}}
+@media(max-width:640px){.card{padding:16px;border-radius:12px}.estop{width:100%;min-height:60px}.top{grid-template-columns:1fr}.tb{justify-content:flex-start}.strip{grid-template-columns:1fr}.strip .st{font-size:28px}.big{font-size:48px}.g6{gap:14px}.tabs a{padding:12px;white-space:nowrap}}
+
+
+.welcoming>.top,.welcoming>.strip,.welcoming>.tabs,.welcoming>#views,.welcoming>.scen{display:none}
+.welcome{min-height:100svh;display:grid;place-items:center;padding:28px;background:#f3f5f9}.welcome-card{width:min(100%,600px);background:white;border:1px solid #e3e7ee;border-radius:28px;padding:40px;text-align:center;box-shadow:0 16px 60px #010d630a}.welcome-logo{width:220px;display:block;margin:0 auto}.welcome-mascot{height:170px;width:auto;margin:28px auto 10px}.welcome-kicker{color:#596580;font-weight:600}.welcome h1{font-size:38px;letter-spacing:-.03em}.welcome p{color:#596580}.welcome .btn{margin:20px 0 14px;min-height:58px}.welcome small{display:block;color:#596580}
+.control-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}.control-heading h1{font-size:30px}.control-heading p{color:#596580;margin:8px 0 0}
+#v-operacion .g6{gap:16px;align-items:stretch}
+@media(min-width:1101px){#v-operacion .g6{grid-template-columns:1.25fr 1.15fr .8fr}#v-operacion :is(#cAv,#cDev,#cExit){grid-column:auto}}
+@media(max-width:1100px){#cExit{grid-column:1/-1}}
+.operation-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,29vw,416px);gap:16px;margin-top:16px}
+.sim-container{background:#101826;min-height:410px;position:relative}
+.sim-container iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+body.spect .operation-grid{grid-template-columns:1fr}
+#manual-control{position:static;grid-column:auto;padding:18px;min-width:0}
+#manual-control .hd{margin-bottom:10px}
+#manual-control .ctlmsg{border:0;background:#e8edfa;padding:9px 12px;font-weight:600}
+#manual-control .bad{background:#ffe5e7;color:#980f28}
+#manual-control .att{background:#fff0ce}
+#manual-control .pad{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,50px);margin:14px auto 10px}
+.offsets{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:14px;color:#35466b;margin-top:12px;font-variant-numeric:tabular-nums}
+#manual-control .why:empty{display:none}
+#manual-control:has(.rearm.on) :is(.pad,.ctlrow,.sm,.gnc){display:none}
+.mods .mod{min-width:0;overflow-wrap:anywhere;padding:12px;gap:8px;border-top-width:4px}
+.mods .mod:hover{box-shadow:0 3px 12px #17234418}
+.mod h3{font-size:16px}.mod .ms,.mot{border-radius:5px;font:700 12px system-ui}
+.mod .kv{font-size:14px}.kv.FALLA{color:#ae0a27}.kv.ADVERTENCIA{color:#924900}
+@media(min-width:641px) and (max-width:1100px){.top{position:sticky;gap:8px}.top .tb{grid-row:2;grid-column:1/-1}.top .estop{grid-column:3;grid-row:1}}
+@media(max-width:850px){.operation-grid{grid-template-columns:1fr}.sim-container{min-height:390px}}
+@media(max-width:640px){.top .estop{width:auto}body{padding-bottom:86px}.mods .mod{padding:9px}.rearm li{grid-template-columns:26px 1fr}.rearm li>:last-child{grid-column:2}}
+@media(max-width:800px){.control-heading{align-items:flex-start;flex-direction:column}.welcome-card{padding:24px}.welcome h1{font-size:30px}}
+.nd-note,.cam-placeholder{padding:12px 16px;border-radius:10px;background:var(--fog);color:#394561}.cam-placeholder{display:grid;gap:4px;margin-top:14px}
+#fullView{margin-left:6px}
+@media (min-width:1120px){
+  /* La fila inferior ocupa el espacio restante y puede crecer con las alertas. */
+  body:has(#v-operacion.on):not(.welcoming){
+    --gutter:clamp(14px,1.45vw,32px);
+    --gap:clamp(8px,calc(3dvh - 20px),16px);
+    --space:clamp(5px,calc(3dvh - 22px),12px);
+    --inset:clamp(8px,calc(2dvh - 11px),16px);
+    display:flex;flex-direction:column;min-height:100dvh;
+    & .top,& .strip,& .tabs{padding-inline:var(--gutter)}
+    & .top{padding-block:9px;column-gap:16px}
+    & .estop{min-height:52px;padding:10px 18px}
+    & .strip{padding-block:6px;line-height:1.25}
+    & .strip .st{font-size:28px}
+    & .strip .do{font-size:15px}
+    & .tabs a{min-height:40px;padding:10px 14px 8px}
+    & .spec{margin-block:4px;min-height:32px;padding-block:4px}
+    & #views{display:flex;flex:1}
+    & .scen{width:100%;max-width:1460px;margin:0 auto;padding:0 var(--gutter)}
+    & .scen summary{padding:5px 0 7px}
+  }
+  #v-operacion.on{
+    display:flex;flex-direction:column;flex:1;min-width:0;max-width:1460px;
+    padding:var(--gap) var(--gutter) 0;line-height:1.3;
+    & .g6{gap:var(--gap);grid-template-columns:1.1fr 1.1fr 1fr}
+    & .card{padding:var(--inset) clamp(12px,1.15vw,20px);min-width:0}
+    & .hd{margin-bottom:var(--space)}
+    & #manual-control .hd{margin-bottom:0}
+    & .hd .sm,.devv .sm,.devs .lbl,.kv{color:#52627c}
+    & .kv b{color:#172344}
+    & .kv.ADVERTENCIA,& .kv.ADVERTENCIA b{color:#924900}
+    & .kv.FALLA,& .kv.FALLA b{color:#ae0a27}
+    & .segs i{height:12px}
+    & .phases{margin-top:3px}
+    & .phases div{padding:1px 3px}
+    & .phases div:first-child{padding-inline:1px;font-size:12px}
+    & .devs{gap:24px}
+    & .devv{gap:4px 8px}
+    & .devv b{font-size:clamp(24px,2.9dvh,30px)}
+    & .devv .sm{flex-basis:100%}
+    & svg.ch{margin-top:var(--space);height:clamp(92px,calc(21dvh - 100px),144px)}
+    & #cExit{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;column-gap:12px;grid-template-rows:auto 1fr}
+    & #cExit :is(.hd,.nd){grid-column:1/-1}
+    & #exitSvg{max-width:clamp(160px,19dvh,210px)}
+    & #exitSvg text{font-size:14px}
+    & #exitTxt{line-height:1.4;margin:0!important;color:#52627c}
+    & #exitTxt strong{display:block;color:var(--navy);font-size:20px}
+    & #exitTxt span{display:block;margin-top:var(--space)}
+    & .mods{gap:clamp(8px,0.7vw,14px)}
+    & .mod{grid-template-columns:1fr auto;gap:3px 6px;padding:6px 10px;align-items:center}
+    & .mot{padding-block:1px}
+    & .mod .ms{justify-self:end;font:700 12px Blinker,system-ui,sans-serif;letter-spacing:.03em}
+    & .mod.OK .ms{background:#e7f5f0;color:#17634e;padding:2px 7px}
+    & .mod.SINDATO .ms{color:#505f79}
+    & .mod :is(.kv,.mots){grid-column:1/-1}
+    & .operation-grid{margin-top:var(--gap);gap:var(--gap);flex:1;grid-template-columns:minmax(0,1fr) clamp(440px,38%,530px)}
+    & .sim-container{min-height:260px}
+  }
+  body.spect #v-operacion.on .operation-grid{grid-template-columns:1fr}
+  #manual-control{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    gap:6px 14px;grid-template-rows:auto 1fr auto 1fr auto;
+    & > *{grid-column:1/-1}
+    & .hd{margin:0}
+    & .ctlmsg{grid-column:1;grid-row:2;margin:0;line-height:1.3;padding:7px 10px;text-align:center}
+    & .ctlmsg,& .ctlrow{width:100%;max-width:276px;justify-self:center}
+    & .ctlrow{grid-column:1;grid-row:3;grid-template-columns:1.35fr 1fr}
+    & .ctlrow .btn{min-height:46px;padding:8px 6px;font-size:16px}
+    & .pad{grid-column:2;grid-row:2/5;margin:0;gap:5px;grid-template-columns:repeat(3,clamp(44px,5.3dvh,56px));grid-template-rows:repeat(3,clamp(44px,5.3dvh,56px))}
+    & .offsets{grid-column:1;grid-row:4;margin:0;font-size:15px;font-weight:600}
+    & > .sm{color:#52627c}
+    & :is(.gnc,.rearm,.why){margin:0}
+    &:has(.rearm.on){grid-template-rows:auto auto auto 1fr}
+    &:has(.rearm.on) .ctlmsg{grid-column:1/-1}
+    &:has(.rearm.on) .offsets{grid-column:1/-1;grid-row:3}
+    &:has(.gnc.on):not(:has(.rearm.on)) .ctlmsg.att{display:none}
+    &:has(.rearm.on),&:has(.gnc.on){
+      padding-block:8px;row-gap:3px;
+      & .hd{margin-bottom:0}
+      & .pad{grid-template-rows:repeat(3,44px);gap:4px}
+      & .ctlmsg{max-width:none;padding:4px}
+      & .rearm{padding:6px 10px}
+      & .rearm ol{gap:3px;margin-top:4px}
+      & .rearm li{padding-block:3px}
+      & .rearm .nx{margin-top:4px}
+    }
+    & .gnc.on{display:grid;grid-template-columns:1fr 158px;column-gap:8px;padding:5px 8px;align-items:center}
+    & #gncTxt{margin:0!important}
+    & #bGnc{grid-column:2;grid-row:1/3;padding:6px;min-height:44px}
+  }
+}
+@media(min-width:1120px) and (max-height:1040px){
+  body:has(#v-operacion.on):not(.welcoming){
+    & .top{padding-block:7px}
+    & .strip{padding-block:5px}
+    & .strip>div:nth-child(2){display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px}
+    & .scen summary{padding-block:2px}
+  }
+}
+@media(min-width:1120px) and (max-height:920px){
+  #v-operacion.on{
+    & .mod{padding-block:7px}
+    & .sim-container{min-height:240px}
+    & #exitSvg{max-width:165px}
+  }
+  #manual-control{row-gap:4px}
+  #manual-control > .sm{font-size:13px}
+}
+@media(min-width:1120px) and (max-height:845px){
+  #v-operacion.on{
+    & .card{padding-block:6px}
+    & .segs i{height:9px}
+    & .mod{padding-block:4px;row-gap:2px}
+    & .sim-container{min-height:224px}
+    & .devv b{font-size:22px}
+    & #exitSvg{max-width:145px}
+  }
+  #manual-control .ctlmsg{font-size:14px;padding:3px 6px}
+  body:has(#v-operacion.on):not(.welcoming){
+    --gap:6px;--space:3px;
+    & .strip{padding-block:3px}
+    & .estop{min-height:48px}
+    & .tabs a{min-height:36px;padding-block:7px}
+    & .spec{margin-block:2px}
+  }
+}
+/* Avance: distancia, escala de la trayectoria y ritmo de trabajo. */
+#v-operacion #cAv{
+  --track:#70e3ce;
+  background:linear-gradient(118deg,#081552,#102c82);
+  color:white;border-color:#10266a;display:flex;flex-direction:column;justify-content:space-between;
+  & .hd{margin-bottom:2px}
+  & h2{font-size:20px}
+  & .tag{color:#d8e6ff;border-color:#ffffff47}
+  & .nd{color:#172344;margin-bottom:4px}
+  & .distance{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+  & .big{font-size:clamp(40px,5.45dvh,60px);letter-spacing:-.035em}
+  & .big small{font:600 19px Blinker,system-ui,sans-serif;letter-spacing:0;color:#d4e1ff}
+  & .completion{text-align:right;line-height:1.12;color:#d4e1ff;font-size:15px}
+  & #progressPct{display:block;font-weight:700;font-size:26px;color:var(--track)}
+  & .segs i{background:#ffffff32}
+  & .segs i.d{background:var(--track)}
+  & .segs i.c{background:linear-gradient(90deg,var(--track) var(--p),#ffffff32 var(--p))}
+  & .phases{color:#d2ddfb}
+  & .phases div{border-color:#ffffff55}
+  & .phases .on{background:transparent;color:var(--track)}
+  & .axis{color:#c7d6f7;margin-top:0}
+  & .kpis{margin:5px 0;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:0}
+  & .kpis div+div{padding-left:clamp(10px,1vw,20px);border-left:1px solid #ffffff36}
+  & .kpis div span{color:#ccdafa;font-weight:500}
+  & .kpis b{font-size:20px;line-height:1.1}
+  & .rsum{margin:0;padding:4px 0 0;border:0;border-top:1px solid #ffffff38;background:none;border-radius:0;color:#d4e1ff;gap:4px}
+  & .rsum.att{color:#ffda92}
+  & .rsum a{color:white}
+  &.stale{--track:#ccd5e9;background:#384762}
+}
+#manual-control .offsets{font-variant-numeric:tabular-nums}
+.offsets span{color:#586580;font-size:14px}
+.offsets b{display:block;font-size:19px;color:var(--navy)}
+.offsets span+span{border-left:1px solid #ccd5e9;padding-left:18px}
+@media(min-width:1120px) and (max-height:920px){
+  #v-operacion #cAv{
+    & .big{font-size:clamp(36px,calc(10dvh - 40px),50px)}
+    & .kpis{margin:3px 0}
+    & .kpis b{font-size:18px}
+    & .distance{margin-bottom:3px}
+    & #progressPct{font-size:22px}
+    & .rsum{padding-top:2px}
+  }
+}
+@media(max-width:700px){
+  #v-operacion #cAv .kpis{display:flex;flex-wrap:wrap;gap:10px}
+  #v-operacion #cAv .kpis div+div{border:0;padding:0}
+  #v-operacion #cAv .big{font-size:38px}
+}
+@media(min-width:1120px) and (min-height:846px){
+  #v-operacion.on #manual-control:not(:has(.rearm.on)){
+    --key:clamp(48px,calc(14dvh - 73px),68px);
+    grid-template-rows:auto auto 1fr auto;column-gap:18px;
+    & .ctlmsg{grid-column:1/-1;max-width:none;font-size:16px}
+    & .ctlrow{grid-template-columns:1fr;gap:12px;max-width:218px}
+    & .ctlrow .btn{min-height:clamp(50px,6dvh,64px);font-size:18px}
+    & .ctlrow .btn::before{display:inline-block;content:"";margin-right:10px;vertical-align:middle}
+    & #bStart::before{border:7px solid transparent;border-right:0;border-left:11px solid currentColor}
+    & #bPause::before{width:5px;height:14px;border-inline:4px solid currentColor}
+    & .pad{grid-template-columns:repeat(3,var(--key));grid-template-rows:repeat(3,var(--key));grid-row:3/5;gap:6px}
+    & .pad button{font-size:25px;box-shadow:0 2px 3px #1024600a}
+    & .pad .c{font-size:19px}
+    & .offsets{gap:16px;align-self:start}
+    & .ctlrow{align-self:end;margin-bottom:clamp(5px,2dvh,22px)}
+    &:has(.gnc.on) .ctlrow{margin-bottom:0}
+    & > .sm{padding-block:4px}
+    &:has(.gnc.on){--key:clamp(44px,5.5dvh,56px)}
+    &:has(.gnc.on) .ctlrow{gap:6px}
+    &:has(.gnc.on) .btn{min-height:46px}
+  }
+}
+@media(min-width:1120px) and (max-height:920px){
+  #v-operacion.on #manual-control:not(:has(.rearm.on)){
+    & .ctlrow{gap:6px;margin-bottom:6px}
+    & .ctlmsg{padding-block:4px}
+    & > .sm{padding:0}
+  }
+}
+/* Superficies y controles compartidos por las vistas */
+:root{--panel-radius:clamp(18px,1.5vw,24px);--control-radius:15px;--elevation:0 5px 18px #010d6309,0 1px 3px #010d6306}
+.card,.sim-container,.dlg>div,.welcome-card{border-radius:var(--panel-radius);box-shadow:var(--elevation)}
+#manual-control{background:linear-gradient(125deg,#fff,#eef2ff);box-shadow:0 5px 18px #010d6310}
+#cAv{box-shadow:0 5px 16px #010d631c}
+.mods .mod,.rules li,.ilist li,.rearm li,.nd-note,.cam-placeholder,.ctlmsg,.gnc,.rearm,.nd,.dlg input{border-radius:14px}
+.btn,.pad button,.spec,.sb button,.ilk,.big2{border-radius:var(--control-radius)}
+.tag,.tbc,.chip,.mod .ms,.mot,.facts span,.bar .t,.bar .t i{border-radius:999px}
+.bar .t u,.bar .t s{border-radius:inherit}
+.tabs a{border-radius:14px 14px 0 0}
+.tabs a.on{background:#e7ecfc}
+.tabs a:not(.on):hover,.btn.sec:enabled:hover,.spec[aria-pressed=false]:hover{background:#f0f4ff}
+.btn:not(.sec):enabled:hover{background:var(--blue)}
+.estop{border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.estop::before{content:"";width:14px;height:14px;background:currentColor;border-radius:4px;box-shadow:0 0 0 3px var(--red),0 0 0 5px currentColor;margin-inline:5px}
+.estop:hover{box-shadow:0 0 0 3px var(--red),0 0 0 7px #ffffff38}
+:where(.btn,.mod,.pad button,.tabs a,.spec,.estop){transition:background-color .15s,box-shadow .15s,border-color .15s}
+#stopDialog{width:min(450px,calc(100% - 32px));padding:clamp(20px,3vw,30px);border:0;border-radius:26px;color:#172344;box-shadow:0 24px 80px #010d6340}
+#stopDialog::backdrop{background:#0710388c;backdrop-filter:blur(3px)}
+.stop-label{display:flex;align-items:center;gap:12px;color:var(--red);font-weight:700}
+.stop-label svg{background:#ffebef;border-radius:16px;padding:10px}
+#stopDialog h2{font-size:26px;margin:18px 0 8px}
+#stopDialog p{margin:0;color:#485674;line-height:1.45}
+.stop-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:24px}
+#confirmStop{background:var(--red);border-color:var(--red)}
+#confirmStop:hover{background:#ab0c26}
+@media(max-width:420px){.stop-actions{grid-template-columns:1fr}}
+body:not(:has(#v-operacion.on)) #trip{display:none}
+#trip:not(:disabled){background:var(--navy);color:white}
+#trip:disabled{opacity:.6;cursor:not-allowed}
+#trip:not(:disabled)[aria-pressed=true]{background:#d9f8f4;color:var(--navy)}
+#trip:not([hidden])+#spec{margin-left:6px}
+body:not(:has(#v-operacion.on)) #spec,body.spect #spec{margin-left:auto}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<section id="welcome" class="welcome" aria-labelledby="welcomeTitle">
+ <div class="welcome-card"><img src="logo-positivo.png" alt="BICHO by Tunnel Lab" class="welcome-logo"><img src="bicho.png" alt="Bicho" class="welcome-mascot"><p class="welcome-kicker">Tunnel Lab · Categoría Full</p><h1 id="welcomeTitle">Todo listo para operar.</h1><p>Supervisa la máquina, controla el avance y revisa su estado en 3D.</p><button class="btn" id="enterOperation">Entrar a operación →</button><small>Maqueta interactiva · datos simulados</small></div>
+</section>
 <div id="frame"></div>
 
 <div class="top">
@@ -266,7 +548,7 @@ body.spect .ro-only{display:inline-block}
     <div><b>Interfaz de operación</b><span>Categoría Full <span class="ro-only tbc" style="color:#fff;border-color:#fff">Modo espectador · solo lectura</span></span></div>
   </div>
   <div class="tb" id="tb"></div>
-  <button class="estop ctl" id="estop">Paro de emergencia</button>
+  <button class="estop ctl" id="estop" aria-haspopup="dialog" aria-controls="stopDialog">Paro de emergencia</button>
 </div>
 
 <div class="strip" id="strip" role="status" aria-live="polite">
@@ -281,40 +563,69 @@ body.spect .ro-only{display:inline-block}
   <a href="#excavacion" data-v="excavacion">Propulsión y excavación</a>
   <a href="#direccion" data-v="direccion">Dirección</a>
   <a href="#seguridad" data-v="seguridad">Seguridad y CyE</a>
-  <a href="#vista-3d" data-v="vista-3d">Vista 3D</a>
-  <a href="#inicio" data-v="inicio">Inicio</a>
+
+  <button class="spec ctl" id="trip" title="Reinicia el recorrido simulado desde 0 m y acelera el avance" aria-pressed="false">▶ Demo 30 m</button>
   <button class="spec" id="spec" aria-pressed="false">Modo espectador</button>
+  <button class="spec" id="fullView" hidden>Pantalla completa</button>
 </nav>
 
 <div id="views">
-<!-- OPERACIÓN: solo lo que el operador mira cada minuto -->
 <section class="view" id="v-operacion">
  <div class="g6">
-  <div class="card c4" id="cAv">
-    <div class="hd"><h2>Avance (chainage)</h2><span class="tag" id="tAv">GNC · cuerda</span></div>
+  <div class="card c3" id="cAv">
+    <div class="hd"><h2>Avance del túnel</h2><span class="tag" id="tAv">GNC · cuerda</span></div>
     <div class="nd">SIN DATO de GNC · último valor de las <span class="ndT"></span></div>
-    <div class="big"><span id="ch">12,4</span> <small>DE 30 M</small></div>
-    <div class="kpis">
-      <div><span>Velocidad de avance</span><b id="vel">—</b></div>
-      <div><span>Llegada estimada a 30 m</span><b id="eta">—</b></div>
-      <div><span>Fase</span><b id="fase">—</b></div>
+    <div class="distance">
+      <div class="big"><span id="ch">—</span> <small>m de 30 m</small></div>
+      <div class="completion"><b id="progressPct">—</b><span id="remaining"></span></div>
     </div>
-    <div class="segs" id="segs" aria-label="30 segmentos, uno por metro"></div>
+    <div class="segs" id="segs" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-label="Avance del túnel en metros"></div>
     <div class="phases" id="phases"><div>Lanz.</div><div>Crucero</div><div>Giro de 5°</div><div>Salida</div></div>
     <div class="axis"><span>0 m</span><span>10</span><span>20</span><span>30 m</span></div>
+    <div class="kpis">
+      <div><span>Velocidad</span><b id="vel">—</b></div>
+      <div><span>Tiempo restante</span><b id="eta">—</b></div>
+      <div><span>Fase</span><b id="fase">—</b></div>
+    </div>
     <div class="rsum" id="rsum"></div>
   </div>
 
-  <div class="card c2 r2 ctl keep">
+
+  <div class="card c3" id="cDev">
+    <div class="hd"><h2>Desviación</h2><span class="sm">GNC propone corregir a los ±15 cm</span></div>
+    <div class="nd">SIN DATO de GNC</div>
+    <div class="devs">
+      <div><span class="lbl">En planta</span><div class="devv"><b id="dy">—</b><span id="dyd" class="lbl"></span><span id="dyt" class="sm"></span></div><svg class="ch" id="chY" aria-label="Desviación en planta a lo largo del túnel"></svg></div>
+      <div><span class="lbl">En perfil</span><div class="devv"><b id="dz">—</b><span id="dzd" class="lbl"></span><span id="dzt" class="sm"></span></div><svg class="ch" id="chZ" aria-label="Desviación en perfil a lo largo del túnel"></svg></div>
+    </div>
+  </div>
+
+  <div class="card c2" id="cExit">
+    <div class="hd"><h2>Salida prevista</h2><span class="sm">pozo de llegada</span></div>
+    <div class="nd">SIN DATO de GNC</div>
+    <svg id="exitSvg" viewBox="0 0 220 220" aria-label="Dónde saldría la máquina respecto del objetivo"></svg>
+    <p class="sm" style="margin:6px 0 0" id="exitTxt"></p>
+  </div>
+  <div class="card c6 keep">
+    <div class="hd"><h2>Módulos y motores</h2><span class="sm">toca un módulo para ver su detalle</span></div>
+    <div class="mods" id="mods"></div>
+  </div>
+ </div>
+ <div class="operation-grid">
+ <div class="sim-container">
+  <iframe id="simulator" title="Estado operativo 3D de BICHO" data-src="./simulador/index.html" allow="fullscreen" allowfullscreen></iframe>
+ </div>
+  <div class="card ctl keep" id="manual-control">
     <div class="hd"><h2>Control manual</h2><span class="tbc">por confirmar con CyE</span></div>
     <div class="ctlmsg" id="ctlmsg"></div>
     <div class="ctlrow"><button class="btn" id="bStart">Iniciar avance</button><button class="btn sec" id="bPause">Pausar</button></div>
-    <div class="pad" id="pad" aria-label="Cruceta de corrección">
+    <div class="offsets" id="offsets"></div>
+    <div class="pad" id="pad" role="group" tabindex="0" aria-label="Cruceta de corrección">
       <span></span><button data-d="up" aria-label="Corregir hacia arriba">▲</button><span></span>
       <button data-d="left" aria-label="Corregir a la izquierda">◀</button><button data-d="zero" class="c" aria-label="Volver a 0°">0°</button><button data-d="right" aria-label="Corregir a la derecha">▶</button>
       <span></span><button data-d="down" aria-label="Corregir hacia abajo">▼</button><span></span>
     </div>
-    <p class="sm" style="text-align:center;margin:0">Cruceta: 0,5° por toque. También con las flechas del teclado.</p>
+    <p class="sm" style="text-align:center;margin:0">Flechas del teclado con la cruceta seleccionada · 0° para centrar</p>
     <p class="why" id="why"></p>
     <div class="gnc" id="gnc"><b>GNC propone una corrección</b><p class="sm" style="margin:4px 0 8px" id="gncTxt"></p><button class="btn" id="bGnc">Solicitar corrección a CyE</button></div>
     <div class="rearm" id="rearm">
@@ -325,26 +636,6 @@ body.spect .ro-only{display:inline-block}
       </ol>
       <p class="nx" id="rNext"></p>
     </div>
-  </div>
-
-  <div class="card c4" id="cDev">
-    <div class="hd"><h2>Desviación</h2><span class="sm">tolerancia ±15 cm · GNC corrige a los 15 cm</span></div>
-    <div class="nd">SIN DATO de GNC</div>
-    <div class="devs">
-      <div><span class="lbl">En planta</span><div class="devv"><b id="dy">—</b><span id="dyd" class="lbl"></span><span id="dyt" class="sm"></span></div><svg class="ch" id="chY" aria-label="Desviación en planta a lo largo del túnel"></svg></div>
-      <div><span class="lbl">En perfil</span><div class="devv"><b id="dz">—</b><span id="dzd" class="lbl"></span><span id="dzt" class="sm"></span></div><svg class="ch" id="chZ" aria-label="Desviación en perfil a lo largo del túnel"></svg></div>
-    </div>
-  </div>
-
-  <div class="card c4">
-    <div class="hd"><h2>Módulos y motores</h2><span class="sm">toca un módulo para ver su detalle</span></div>
-    <div class="mods" id="mods"></div>
-  </div>
-  <div class="card c2" id="cExit">
-    <div class="hd"><h2>Salida prevista</h2><span class="sm">pozo de llegada</span></div>
-    <div class="nd">SIN DATO de GNC</div>
-    <svg id="exitSvg" viewBox="0 0 220 220" aria-label="Dónde saldría la máquina respecto del objetivo"></svg>
-    <p class="sm" style="margin:6px 0 0" id="exitTxt"></p>
   </div>
  </div>
 </section>
@@ -361,15 +652,18 @@ body.spect .ro-only{display:inline-block}
 </section>
 
 <!-- PROPULSIÓN Y EXCAVACIÓN -->
-<section class="view" id="v-excavacion"><div class="g6" id="excGrid"></div></section>
+<section class="view" id="v-excavacion">
+ <div class="control-heading"><div><h1>Propulsión y excavación</h1><p>BICHO opera con cables y mangueras a superficie para energía, agua y evacuación de barro.</p></div></div>
+ <div class="g6" id="excGrid"></div>
+</section>
 
 <!-- DIRECCIÓN -->
 <section class="view" id="v-direccion">
  <div class="g6">
-  <div class="card c3"><div class="hd"><h2>Direccionador</h2><span class="sm">2 cuñas, 2 motores</span></div><dl class="ro" id="dirRo"></dl></div>
+  <div class="card c3"><div class="hd"><h2>Direccionador</h2><span class="sm">2 cuñas · accionamiento individual o combinado</span></div><dl class="ro" id="dirRo"></dl><p class="sm">Los ángulos de las cuñas son posiciones simuladas del mecanismo. El cambio de rumbo es la orientación de la máquina respecto al inicio.</p></div>
   <div class="card c3"><div class="hd"><h2>Giro de 5° (regla de la competencia)</h2></div>
     <div class="big" style="font-size:52px"><span id="hd2">0,0</span>° <small>DE 5°</small></div>
-    <div class="bars" style="margin-top:12px"><div class="bar"><span>Heading acumulado</span><b id="hdv"></b><div class="t"><i id="hdi"></i></div></div></div>
+    <div class="bars" style="margin-top:12px"><div class="bar"><span>Cambio de rumbo (GNC)</span><b id="hdv"></b><div class="t"><i id="hdi"></i></div></div></div>
     <p class="sm" id="turnTxt"></p></div>
  </div>
 </section>
@@ -394,39 +688,37 @@ body.spect .ro-only{display:inline-block}
  </div>
 </section>
 
-<!-- 3D -->
-<section class="view" id="v-vista-3d">
- <div class="g6">
-  <div class="c4 ph"><div><h2>Simulador 3D del equipo</h2><p>Aquí va el simulador 3D con la pose en vivo. Esta maqueta no puede mostrar otro sitio dentro de la página; en la interfaz real, alojada junto al simulador, sí se podría. Mientras tanto se abre aparte.</p><p><a href="https://simulador-maquina-tunnel-lab.vercel.app/" target="_blank" rel="noopener">Abrir el simulador</a></p></div></div>
-  <div class="card c2" id="cPose3"><div class="hd"><h2>Pose en vivo</h2><span class="tag" id="tPose3">GNC</span></div><div class="nd">SIN DATO de GNC</div><dl class="ro" id="pose3"></dl></div>
- </div>
-</section>
-
 <!-- INICIO -->
-<section class="view" id="v-inicio">
-  <div class="home">
-    <img class="bicho" src="bicho.png" alt="El Bicho, personaje de la marca">
-    <div>
-      <img class="lp" src="logo-positivo.png" alt="B.I.C.H.O by Tunnel Lab">
-      <h1 style="font-size:clamp(28px,3.4vw,40px)">Interfaz de operación</h1>
-      <p>Not-a-Boring Competition 2027 · Categoría Full. Aquí irá la animación oficial del Bicho (6 s); falta su versión horizontal.</p>
-      <a class="btn" href="#operacion" style="display:inline-block;width:auto;text-decoration:none;padding-top:16px">Entrar a operación</a>
-    </div>
-  </div>
-  <p class="sm">Logo y Bicho tomados del manual de identidad. Reemplazar por los archivos oficiales (SVG) cuando estén.</p>
-</section>
+
 </div>
 
-<div class="scen ctl">
+<details class="scen ctl">
+  <summary>Escenarios de prueba de la maqueta</summary>
   <div class="card">
     <div class="hd"><h2>Escenarios (solo para la maqueta)</h2></div>
     <div class="sb" id="sc1"><b class="lbl" style="align-self:center">Estados:</b>
       <button data-s="LISTA">Lista</button><button data-s="EXCAVANDO">Excavando</button><button data-s="ADVERTENCIA">Advertencia</button><button data-s="FALLA">Falla</button><button data-s="PARO">Paro de emergencia</button><button data-s="SIN">Sin conexión</button></div>
     <div class="sb" id="sc2" style="margin-top:8px"><b class="lbl" style="align-self:center">Casos:</b>
-      <button data-f="gnc">Sin dato (GNC)</button><button data-f="frz">Sensor congelado</button><button data-f="lvl">Falla sensor de llenado</button><button data-f="cam">Sin imagen (casing)</button><button data-f="hist">Histórico caído</button><button data-f="nabc">Envío a NABC caído</button><button data-f="rej">Próximo comando rechazado</button><button data-f="spd">Avance rápido ×600</button></div>
-    <p>Este bloque no existe en la interfaz real. Los datos son supuestos y los límites de alarma son de ejemplo: los define Control y Estados. Prueba «Falla sensor de llenado» y espera 10 s para ver la cámara de slurry como respaldo.</p>
+      <button data-f="gnc">Sin dato (GNC)</button><button data-f="frz">Sensor congelado</button><button data-f="cam">Sin imagen (casing)</button><button data-f="hist">Histórico caído</button><button data-f="nabc">Envío a NABC caído</button><button data-f="rej">Próximo comando rechazado</button><button data-f="heat">Sobretemperatura propulsor</button><button data-f="spd">Avance rápido ×600</button></div>
+    <p>Este bloque no existe en la interfaz real. Los datos son supuestos y los límites de alarma son de ejemplo: los define Control y Estados.</p>
   </div>
-</div>
+</details>
+
+<dialog id="stopDialog" aria-labelledby="stopTitle" aria-describedby="stopDescription">
+  <div class="stop-label">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" stroke="currentColor" stroke-width="2"/>
+      <rect x="8" y="8" width="8" height="8" rx="1.5" fill="currentColor"/>
+    </svg>
+    Paro de emergencia · Simulación
+  </div>
+  <h2 id="stopTitle">¿Confirmas el paro de emergencia?</h2>
+  <p id="stopDescription">Aún no se ha enviado el paro. Al confirmar, se detendrá la máquina simulada y se bloquearán los controles hasta el rearme.</p>
+  <div class="stop-actions">
+    <button class="btn sec" id="cancelStop" autofocus>Cancelar</button>
+    <button class="btn" id="confirmStop">Confirmar paro</button>
+  </div>
+</dialog>
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
   <h2 id="dlgT"></h2><p id="dlgP"></p>
@@ -434,7 +726,9 @@ body.spect .ro-only{display:inline-block}
   <div class="row"><button class="btn" id="dlgOk">Confirmar</button><button class="btn sec" id="dlgNo">Cancelar</button></div>
 </div></div>
 
-<script>
+<script type="module">
+import { routeAngles, routePoint } from "./simulador/src/monitor/route.mjs";
+import { isCurrent, dataStatus, stopStatus } from "./simulador/src/monitor/operation-status.mjs";
 {
 const $=id=>document.getElementById(id);
 const pad=n=>String(Math.floor(n)).padStart(2,'0');
@@ -445,28 +739,26 @@ const jit=a=>(Math.random()-.5)*a;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 /* ---------- modelo ---------- */
-const MODS=[['cab','Cabezal'],['dir','Direccionador'],['pro','Propulsor'],['cas','Casing'],['muck','Muck removal']];
+const MODS=[['cab','Cabezal'],['dir','Direccionador'],['pro','Propulsor'],['cas','Casing'],['muck','Extracción de barro']];
 const MODN=Object.fromEntries(MODS);
-// motores (minuta 9 nov): cabezal 1, direccionador 2, propulsor 5, casing 0, muck por confirmar
-const MOT=[['cab','M1'],['dir','M1'],['dir','M2'],['pro','M1'],['pro','M2'],['pro','M3'],['pro','M4'],['pro','M5'],['muck','M1?']].map(([mod,n],i)=>({id:'m'+i,mod,n,tc:44+i%3*3,a:14}));
+// Inventario de la maqueta. Los cinco canales del propulsor son ejemplos hasta confirmar el mapeo real.
+const MOT=[['cab','M1'],['dir','M1'],['dir','M2'],['pro','M1'],['pro','M2'],['pro','M3'],['pro','M4'],['pro','M5'],['cab','M2']].map(([mod,n],i)=>({id:'m'+i,mod,n,tc:44+i%3*3,a:14}));
 // sensores: id, nombre, módulo, unidad, alarma baja, aviso bajo, aviso alto, alarma alta, valor normal, decimales, qué inhibe si enclava
 const SEN=[
  ['rpm','Giro del cabezal','cab','RPM',null,null,60,70,42,0,'cabezal'],
  ['water','Presión agua de corte','cab','bar',1.5,2,5,6,3.1,1,'cabezal, propulsión'],
- ['level','Llenado cámara de slurry','cab','%',null,null,85,95,38,0,'cabezal, muck removal'],
- ['w1','Ángulo cuña 1','dir','°',null,null,10,11,1.2,1,'dirección'],
- ['w2','Ángulo cuña 2','dir','°',null,null,10,11,0.6,1,'dirección'],
+ ['w1','Ángulo cuña 1 (sim.)','dir','°',null,null,null,null,1.2,1,'dirección'],
+ ['w2','Ángulo cuña 2 (sim.)','dir','°',null,null,null,null,0.6,1,'dirección'],
  ['thrust','Empuje','pro','kN',null,null,30,36,18,1,'propulsión'],
- ['bag','Presión de bolsa','cas','PSI',6,7,12,14,8.4,1,'propulsión, inflado del casing'],
- ['stretch','Extensión del casing','cas','m',null,null,null,null,2.4,1,''],
- ['line','Presión línea de barro','muck','bar',null,null,4,5,2.2,1,'cabezal, muck removal'],
+ ['bag','Presión de bolsa de propulsión','pro','PSI',6,7,12,14,8.4,1,'propulsión'],
+ ['stretch','Extensión simulada del casing','cas','m',null,null,null,null,2.4,1,''],
 ].map(([id,name,mod,u,la,lw,hw,ha,nom,d,inh])=>({id,name,mod,u,la,lw,hw,ha,nom,d,inh,v:nom,t:Date.now(),byp:null}));
 const SN=Object.fromEntries(SEN.map(s=>[s.id,s]));
 const MLIM={t:[null,null,65,75],a:[null,null,24,30]};
 
-const S={cye:1,estop:0,esStage:'',latched:0,stopFrom:'',mining:1,chain:12.4,adv:2.4,dy:3.2,dz:-2.1,ty:0.15,tz:-0.05,heading:0,roll:0.3,pitch:-0.4,
-  f:{gnc:0,frz:0,lvl:0,cam:0,hist:0,nabc:0,rej:0,spd:0},bagFault:0,slurry:38,lastT:Date.now(),lastNav:Date.now(),nabcT:Date.now(),opT:3*3600+1720,
-  log:[],pend:null,path:[],spect:0,scen:'EXCAVANDO',gncProp:null,camT:Date.now()};
+const S={demo:false,cye:1,estop:0,esStage:'',latched:0,stopFrom:'',mining:1,chain:12.4,adv:2.4,dy:3.2,dz:-2.1,ty:0.15,tz:-0.05,heading:0,roll:0.3,pitch:0,
+  f:{gnc:0,frz:0,cam:0,hist:0,nabc:0,rej:0,spd:0,heat:0},bagFault:0,lastT:Date.now(),lastNav:Date.now(),nabcT:Date.now(),opT:3*3600+1720,
+  log:[],pend:null,path:[],spect:0,scen:'EXCAVANDO',gncProp:null};
 for(let x=0;x<=12.4;x+=0.25)S.path.push([x,3.2*(x/12.4)+Math.sin(x)*0.8,-2.1*(x/12.4)+Math.cos(x*0.7)*0.6]);
 
 const lvl=(v,la,lw,hw,ha)=>(la!=null&&v<=la)||(ha!=null&&v>=ha)?'FALLA':(lw!=null&&v<=lw)||(hw!=null&&v>=hw)?'ADVERTENCIA':'OK';
@@ -475,9 +767,9 @@ const sSt=s=>!S.cye||sAge(s)>10?'SINDATO':lvl(s.v,s.la,s.lw,s.hw,s.ha);
 const mSt=m=>{if(!S.cye)return'SINDATO';const a=lvl(m.tc,...MLIM.t),b=lvl(m.a,...MLIM.a);if(a==='FALLA'||b==='FALLA')return'FALLA';if(a!=='OK'||b!=='OK')return'ADVERTENCIA';return S.mining?'OK':'DETENIDO';};
 const RK={OK:0,DETENIDO:0,ADVERTENCIA:1,SINDATO:2,FALLA:3};
 const STN=x=>x==='SINDATO'?'SIN DATO':x;
-function modSt(k){if(!S.cye)return'SINDATO';let w=S.mining?'OK':'DETENIDO';for(const x of[...SEN.filter(s=>s.mod===k).map(sSt),...MOT.filter(m=>m.mod===k).map(mSt)])if(RK[x]>RK[w]&&x!=='DETENIDO'&&x!=='OK')w=x;return w;}
-const navOk=()=>S.cye&&!S.f.gnc;
-const lvlBad=()=>S.cye&&(sAge(SN.level)>2||sSt(SN.level)!=='OK'); // sin muestras nuevas o fuera de rango: la cámara es el respaldo
+function modSt(k){if(!S.cye||k==='muck')return'SINDATO';let w=S.mining?'OK':'DETENIDO';for(const x of[...SEN.filter(s=>s.mod===k).map(sSt),...MOT.filter(m=>m.mod===k).map(mSt)])if(RK[x]>RK[w]&&x!=='DETENIDO'&&x!=='OK')w=x;return w;}
+const linkOk=()=>!!S.cye&&isCurrent(S.lastT);
+const navOk=()=>linkOk()&&!S.f.gnc&&isCurrent(S.lastNav);
 // enclavamientos: sensor crítico fuera de alarma o sin datos por más de 10 s (regla NABC); los decide CyE
 const interlocks=()=>!S.cye?[]:[...SEN.filter(s=>s.hw!=null&&!s.byp&&(sSt(s)==='FALLA'||sSt(s)==='SINDATO')).map(s=>({n:s.name,why:sSt(s)==='SINDATO'?'Sin datos hace '+Math.round(sAge(s))+' s':'Fuera del límite de alarma ('+f(s.v,s.d)+' '+s.u+')',inh:s.inh})),
   ...MOT.filter(m=>mSt(m)==='FALLA').map(m=>({n:'Motor '+m.n+' de '+MODN[m.mod],why:'Temperatura o corriente sobre la alarma',inh:MODN[m.mod].toLowerCase()}))];
@@ -489,12 +781,11 @@ function warns(){
   if(navOk()&&Math.abs(S.dy)>=15)w.unshift(['Desviación en planta de '+f(Math.abs(S.dy),0)+' cm','GNC propone una corrección: revísala en Control manual.']);
   if(navOk()&&Math.abs(S.dz)>=15)w.unshift(['Desviación en perfil de '+f(Math.abs(S.dz),0)+' cm','GNC propone una corrección: revísala en Control manual.']);
   if(S.f.gnc)w.unshift(['La pose no está llegando (GNC sin dato)','Hace '+Math.round((Date.now()-S.lastNav)/1000)+' s. Los valores de navegación están congelados.']);
-  if(S.f.lvl&&sAge(SN.level)<=10)w.unshift(['Llenado cámara de slurry sin muestras nuevas hace '+Math.round(sAge(SN.level))+' s','Mira la cámara de slurry (Propulsión y excavación) como respaldo. Si pasan 10 s, CyE detiene la máquina.']);
   if(S.f.frz&&sAge(SN.water)<=10)w.unshift(['Presión agua de corte sin muestras nuevas hace '+Math.round(sAge(SN.water))+' s','Si pasan 10 s, CyE lo trata como sensor sin respuesta y detiene la máquina.']);
   SEN.filter(s=>s.byp).forEach(s=>w.push(['Enclavamiento desactivado: '+s.name.toLowerCase(),'Aprobado por '+s.byp+'. Opera con precaución.']));
   return w;
 }
-function gstate(){if(!S.cye)return'SIN';if(S.estop)return'PARO';if(interlocks().length)return'FALLA';if(warns().length)return'ADVERTENCIA';return S.mining?'EXCAVANDO':'LISTA';}
+function gstate(){if(!linkOk())return'SIN';if(S.estop)return'PARO';if(interlocks().length)return'FALLA';if(warns().length)return'ADVERTENCIA';return S.mining?'EXCAVANDO':'LISTA';}
 const GNAME={LISTA:'LISTA',EXCAVANDO:'EXCAVANDO',ADVERTENCIA:'ADVERTENCIA',FALLA:'FALLA',PARO:'PARO DE EMERGENCIA',SIN:'SIN CONEXIÓN'};
 
 /* ---------- registro ---------- */
@@ -509,18 +800,32 @@ function blockReason(cmd){
   if(g==='SIN')return'Sin conexión con Control y Estados: comandos bloqueados. El botón físico de paro sigue disponible.';
   if(g==='PARO'&&cmd!=='rearm')return'Paro de emergencia activo: primero completa el rearme seguro.';
   if(g==='FALLA')return'Control y Estados detuvo la máquina por una falla. Los comandos vuelven cuando se normalice. El paro sigue disponible.';
+  if(cmd==='rearm'&&(!S.estop||S.latched||S.esStage!=='confirmado'))return'El paro debe estar confirmado y el botón físico liberado.';
+  if(cmd==='start'&&S.chain>=30)return'Recorrido terminado. Inicia otra demo.';
   if(cmd==='start'&&S.mining)return'La máquina ya está avanzando.';
   if(cmd==='pause'&&!S.mining)return'La máquina no está avanzando.';
   if(cmd==='pad'&&!navOk())return'Sin datos de navegación: no se puede corregir a ciegas.';
   return'';
 }
+let commandTimer;
+let stopTimers=[];
+function cancelCommand(){
+  clearTimeout(commandTimer);
+  if(S.pend)log('Cancelado','Comando pendiente cancelado por cambio de estado.','rej');
+  S.pend=null;
+}
+function clearStopTimers(){
+  stopTimers.forEach(timer=>clearTimeout(timer));
+  stopTimers=[];
+}
 function request(cmd,label,apply){
   const r=blockReason(cmd);if(r){$('why').textContent=r;return;}
   if(S.pend)return;S.pend=cmd;drawAll();
   log('Solicitud',label+' → enviada a Control y Estados');
-  setTimeout(()=>{
+  commandTimer=setTimeout(()=>{
     S.pend=null;
-    if(!S.cye){log('Sin respuesta',label+': se perdió la conexión','rej');drawAll();return;}
+    const reason=blockReason(cmd);
+    if(reason){log('Cancelado',label+': '+reason,'rej');$('why').textContent=reason;drawAll();return;}
     if(S.f.rej){setF('rej',0);const m='Control y Estados rechazó «'+label+'». Motivo: presión de agua en revisión (ejemplo).';log('Rechazado',m,'rej');$('why').textContent=m;drawAll();return;}
     apply();log('Aceptado',label);$('why').textContent='';drawAll();
   },500+Math.random()*400);
@@ -528,18 +833,32 @@ function request(cmd,label,apply){
 $('bStart').onclick=()=>request('start','Iniciar avance',()=>{S.mining=1;});
 $('bPause').onclick=()=>request('pause','Pausar',()=>{S.mining=0;});
 const PADN={up:'arriba',down:'abajo',left:'a la izquierda',right:'a la derecha'};
-function padCmd(d){request('pad','Corrección '+(d==='zero'?'volver a 0°':'0,5° '+PADN[d]),()=>{
+function padCmd(d){request('pad','Corrección '+(d==='zero'?'volver a 0°':PADN[d]),()=>{
   if(d==='left')S.ty-=0.6;if(d==='right')S.ty+=0.6;if(d==='up')S.tz+=0.6;if(d==='down')S.tz-=0.6;if(d==='zero'){S.ty=0;S.tz=0;}});}
 $('pad').addEventListener('click',e=>{const d=e.target.dataset.d;if(d)padCmd(d);});
-addEventListener('keydown',e=>{const v=location.hash.slice(1)||'operacion';if(v!=='operacion')return;if(e.target.closest('input,select,textarea')||$('dlg').classList.contains('on'))return;const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(m){e.preventDefault();padCmd(m);}});
+addEventListener('keydown',e=>{const v=curView();if(v!=='operacion'||!e.target.closest('#pad')||document.body.classList.contains('welcoming'))return;if(e.target.closest('input,select,textarea')||$('dlg').classList.contains('on'))return;const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(m){e.preventDefault();if(!e.repeat&&!blockReason('pad'))padCmd(m);}});
 $('bGnc').onclick=()=>{const p=S.gncProp;if(!p)return;request('pad','Corrección propuesta por GNC: '+p.txt,()=>{if(p.ax==='y')S.ty=-Math.sign(S.dy)*1.2;else S.tz=-Math.sign(S.dz)*1.2;});};
-// paro desde pantalla: va directo a CyE (sin pasar por GNC); muestra enviado → aceptado → confirmado
+// Solo la solicitud en pantalla de la maqueta requiere confirmación del operador.
+const stopDialog=$('stopDialog');
+function reportStopOffline(){
+  log('Paro','Paro de pantalla no enviado: sin conexión.','rej');
+  drawAll();
+}
 $('estop').onclick=()=>{
+  if(S.spect||S.estop||stopDialog.open)return;
+  if(!linkOk()){reportStopOffline();return;}
+  stopDialog.showModal();
+};
+$('cancelStop').onclick=()=>stopDialog.close();
+$('confirmStop').onclick=()=>{
+  if(!stopDialog.open)return;
+  stopDialog.close();
   if(S.spect||S.estop)return;
-  if(!S.cye){$('why').textContent='Sin conexión: el paro de pantalla no llega a CyE. Usa el botón físico.';log('Paro','Paro de pantalla no enviado: sin conexión. Usar botón físico.','rej');drawAll();return;}
-  S.estop=1;S.esStage='enviado';S.stopFrom='botón en pantalla';S.mining=0;log('Paro','Paro de emergencia desde la pantalla → enviado a Control y Estados','rej');drawAll();
-  setTimeout(()=>{S.esStage='aceptado';log('Paro','Control y Estados aceptó el paro','rej');drawAll();},350);
-  setTimeout(()=>{S.esStage='confirmado';log('Paro','Paro confirmado: motores detenidos','rej');drawAll();},1800);
+  if(!linkOk()){reportStopOffline();return;}
+  cancelCommand();clearStopTimers();
+  S.demo=false;S.estop=1;S.esStage='enviado';S.stopFrom='botón en pantalla';S.mining=0;log('Paro','Paro de emergencia desde la pantalla → enviado a Control y Estados','rej');drawAll();
+  stopTimers=[setTimeout(()=>{if(!S.estop||!linkOk())return;S.esStage='aceptado';log('Paro','Control y Estados aceptó el paro','rej');drawAll();},350),
+    setTimeout(()=>{if(!S.estop||!linkOk()||S.esStage!=='aceptado')return;S.esStage='confirmado';log('Paro','Paro confirmado: motores detenidos','rej');drawAll();},1800)];
 };
 $('simRel').onclick=()=>{S.latched=0;log('Hardware','Botón físico liberado (simulado)');drawAll();};
 
@@ -555,11 +874,27 @@ $('io').addEventListener('click',e=>{const id=e.target.dataset.b;if(!id||S.spect
   ask('Desactivar enclavamiento',`«${s.name}» dejará de detener la máquina al pasar su alarma. Solo con aprobación de un inspector de la competencia; CyE recibe la solicitud y decide.`,n=>{s.byp=n;log('Enclavamiento','Desactivado: '+s.name+'. Aprobó: '+n,'att');drawAll();},true);});
 
 /* ---------- escenarios ---------- */
-function setF(k,v){S.f[k]=v;const b=document.querySelector(`#sc2 [data-f="${k}"]`);if(b)b.setAttribute('aria-pressed',String(!!v));}
+function setF(k,v){S.f[k]=v;if(k==='heat'){const m=MOT.find(m=>m.id==='m3');m.tc=v?78:44;}const b=document.querySelector(`#sc2 [data-f="${k}"]`);if(b)b.setAttribute('aria-pressed',String(!!v));}
+function tripBlocked(){
+  return S.spect||S.estop||S.pend||!navOk()||interlocks().length||S.bagFault;
+}
+$('trip').onclick=()=>{
+  if(S.demo){S.demo=false;drawAll();return;}
+  if(tripBlocked())return;
+  setF('spd',0);
+  S.scen='EXCAVANDO';
+  document.querySelectorAll('#sc1 button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.scen)));
+  Object.assign(S,{demo:true,chain:0,mining:1,adv:2.4,dy:0,dz:0,ty:0,tz:0,
+    path:[[0,0,0]],lastNav:Date.now(),...routeAngles(0)});
+  log('Simulación','Recorrido desde 0 m · avance ×1800');
+  drawAll();
+};
 function scenario(s){
+  cancelCommand();clearStopTimers();
   S.scen=s;S.cye=1;S.estop=0;S.esStage='';S.latched=0;S.bagFault=0;SN.bag.v=8.4;S.mining=1;
   if(Math.abs(S.dy)>=12)S.dy=3;S.ty=0.15;S.tz=-0.05;
-  if(s==='LISTA')S.mining=0;
+  if(s==='LISTA'||S.chain>=30)S.mining=0;
+  if(s==='SIN'||s==='PARO')S.demo=false;
   if(s==='ADVERTENCIA'){S.dy=15.4;S.ty=0.5;}
   if(s==='FALLA')S.bagFault=1;
   if(s==='PARO'){S.estop=1;S.esStage='confirmado';S.latched=1;S.stopFrom='botón físico';S.mining=0;log('Paro','Botón físico de emergencia apretado','rej');}
@@ -568,12 +903,24 @@ function scenario(s){
   log('Escenario','Maqueta: escenario '+GNAME[s]);drawAll();
 }
 $('sc1').addEventListener('click',e=>{const s=e.target.dataset.s;if(s)scenario(s);});
-$('sc2').addEventListener('click',e=>{const k=e.target.dataset.f;if(!k)return;setF(k,S.f[k]?0:1);if(k==='gnc'&&S.f.gnc)S.lastNav=Date.now();if(k==='frz'&&!S.f.frz)SN.water.t=Date.now();if(k==='lvl'&&!S.f.lvl)SN.level.t=Date.now();drawAll();});
+$('sc2').addEventListener('click',e=>{const k=e.target.dataset.f;if(!k)return;if(k==='spd')S.demo=false;setF(k,S.f[k]?0:1);if(k==='frz'&&!S.f.frz)SN.water.t=Date.now();drawAll();});
+const fullView=$('fullView');
+fullView.hidden=!document.fullscreenEnabled;
+fullView.onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{fullView.textContent='Pantalla completa no disponible';}
+};
+document.addEventListener('fullscreenchange',()=>{
+  fullView.textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa';
+});
+
 $('spec').onclick=()=>{S.spect=S.spect?0:1;$('spec').setAttribute('aria-pressed',String(!!S.spect));document.body.classList.toggle('spect',!!S.spect);drawAll();};
 
 /* ---------- gráficos ---------- */
 function devChart(id,k){
-  const svg=$(id),W=svg.clientWidth||300,H=140,L=30,x0=30,X=m=>x0+m*(W-x0-8)/L,Y=v=>H/2-v*(H/2-12)/30;
+  const svg=$(id),W=svg.clientWidth||300,H=svg.clientHeight||140,L=30,x0=30,X=m=>x0+m*(W-x0-8)/L,Y=v=>H/2-v*(H/2-12)/30;
   let h=`<rect x="${x0}" y="${Y(15)}" width="${W-x0-8}" height="${Y(-15)-Y(15)}" fill="#E8E9F1"/>`;
   for(const v of[30,15,0,-15,-30])h+=`<path d="M${x0} ${Y(v)}H${W-8}" stroke="${v===0?'#010D63':'#DADADA'}" stroke-dasharray="${v===0?'5 4':''}"/><text x="${x0-4}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#010D63" font-family="Blinker">${v}</text>`;
   for(const m of[2,14,22])h+=`<path d="M${X(m)} 4V${H-4}" stroke="#B3B6BF"/>`;
@@ -595,16 +942,8 @@ function drawExit(){
   const px=c+Math.max(-68,Math.min(68,ey))*k,py=c-Math.max(-68,Math.min(68,ez))*k;
   h+=`<rect x="${px-7}" y="${py-7}" width="14" height="14" fill="${d>15?'#EF8B01':'#010D63'}" stroke="#fff" stroke-width="2"/>`;
   $('exitSvg').innerHTML=h;
-  $('exitTxt').innerHTML=`Saldría a <b>${f(d,0)} cm</b> del eje (${f(ey,0)} cm en planta, ${f(ez,0)} cm en perfil). ${d>50?'<b class="att">Fuera del límite de 50 cm: se penaliza en distancia.</b>':d>15?'<b class="att">Fuera del margen de 15 cm de GNC.</b>':'Dentro del margen de 15 cm de GNC.'} Círculo gris: sección del túnel.`;
+  $('exitTxt').innerHTML=`<strong>${f(d,0)} cm del eje</strong> ${f(ey,0)} cm en planta · ${f(ez,0)} cm en perfil. <span>${d>50?'<b class="att">Fuera del límite de 50 cm: se penaliza en distancia.</b>':d>15?'<b class="att">Fuera del margen de 15 cm de GNC.</b>':'Dentro del margen de 15 cm de GNC.'}</span> <span>Círculo gris: sección del túnel.</span>`;
 }
-function slurrySvg(){const lv=Math.max(0,Math.min(100,S.slurry)),y=170-lv*1.5;let w='';for(let x=40;x<=280;x+=20)w+=` ${x},${(y+Math.sin(x/23+Date.now()/700)*3).toFixed(1)}`;
-  let h='<rect width="320" height="180" fill="#111"/><path d="M40 10 V170 H280 V10" fill="none" stroke="#B3B6BF" stroke-width="3"/>';
-  h+=`<polygon points="40,170${w} 280,170" fill="#6B5E52"/>`;
-  for(const m of[25,50,75]){const my=170-m*1.5;h+=`<line x1="40" y1="${my}" x2="58" y2="${my}" stroke="#fff" stroke-width="2"/><text x="62" y="${my+4}" fill="#fff" font-size="11" font-family="Blinker">${m} %</text>`;}
-  return h;}
-function camSvg(){let h='<rect width="320" height="180" fill="#111"/>';for(let i=0;i<7;i++){const q=Math.pow(.62,i);h+=`<ellipse cx="160" cy="92" rx="${170*q}" ry="${110*q}" fill="none" stroke="#DADADA" stroke-opacity="${.8-i*.1}" stroke-width="${6*q+.6}"/>`;}return h;}
-
-/* ---------- lecturas y barras ---------- */
 function bar(name,v,u,d,la,lw,hw,ha,st){
   const lo=la!=null?la-(lw-la)*2:0,hi=ha!=null?ha+(ha-hw)*.6:Math.max(1,v*1.6),P=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100));
   let z='';if(hw!=null)z+=`<u style="left:${P(hw)}%;right:${100-P(ha)}%"></u><s style="left:${P(ha)}%;right:0"></s>`;if(lw!=null)z+=`<s style="left:0;right:${100-P(la)}%"></s><u style="left:${P(la)}%;right:${100-P(lw)}%"></u>`;
@@ -612,38 +951,116 @@ function bar(name,v,u,d,la,lw,hw,ha,st){
   return`<div class="bar ${st}"><span>${name}</span><b>${nd?'SIN DATO':f(v,d)+' '+u}${st==='ADVERTENCIA'||st==='FALLA'?' · '+st:''}</b><div class="t">${z}${nd?'':`<i style="left:calc(${P(v)}% - 2px)"></i>`}</div></div>`;
 }
 const roRow=(k,v,u,st='',x='')=>`<div class="${st}"><dt>${k}</dt><dd>${v}${u&&v!=='—'?`<small>${u}</small>`:''}</dd><span class="x">${x}</span></div>`;
-function poseRo(){const ok=navOk();const p=[['Chainage','m',S.chain,3],['Easting','m',S.chain+0.002,3],['Northing','m',S.dy/100,3],['Elevación','m',-4+S.dz/100,3],['Roll','°',S.roll,2],['Pitch','°',S.pitch,2],['Heading','°',S.heading,2]];return p.map(([k,u,v,d])=>roRow(k,ok?f(v,d):'—',u,ok?'':'SINDATO')).join('');}
+function poseRo(){const ok=navOk(),pos=routePoint(S.chain);const p=[['Chainage','m',S.chain,3],['Easting','m',pos.z,3],['Northing','m',pos.x+S.dy/100,3],['Elevación','m',-4+pos.y-routePoint(15).y+S.dz/100,3],['Roll','°',S.roll,2],['Pitch','°',S.pitch,2],['Heading','°',S.heading,2]];return p.map(([k,u,v,d])=>roRow(k,ok?f(v,d):'—',u,ok?'':'SINDATO')).join('');}
 
 /* ---------- vistas ---------- */
-const VIEWS=['operacion','navegacion','excavacion','direccion','seguridad','vista-3d','inicio'];
+// El panel es la única fuente de estado de la vista 3D (maqueta, no hardware).
+const MODULE_3D={cab:'cabezal',dir:'direccion',pro:'propulsion',cas:'casing',muck:'muck'};
+function telemetrySnapshot(){
+  const g=gstate(), connected=linkOk(), numeric=s=>!connected||sSt(s)==='SINDATO'?null:s.v;
+  const packet={type:'bicho:telemetry',version:3,connected,
+    sampledAt:S.lastT,navigationSampledAt:S.lastNav,stopStage:S.estop?(S.esStage||'enviado'):null,
+    running:connected&&!!(S.mining&&!S.estop&&!interlocks().length),state:g,navigation:!!navOk(),
+    rpm:numeric(SN.rpm),advance:connected?S.adv:null,chain:navOk()?S.chain:null,
+    water:numeric(SN.water),speedFactor:S.demo?1800:S.f.spd?600:1,
+    heading:navOk()?S.heading:null,pitch:navOk()?S.pitch:null,roll:navOk()?S.roll:null,
+    wedge1:numeric(SN.w1),wedge2:numeric(SN.w2),
+    modules:MODS.map(([k,name])=>({id:MODULE_3D[k],name,status:connected?modSt(k):'SINDATO',readings:[
+      ...SEN.filter(s=>s.mod===k).map(s=>({id:s.id,name:s.name,value:numeric(s),unit:s.u,status:connected?sSt(s):'SINDATO'})),
+      ...MOT.filter(m=>m.mod===k).flatMap(m=>[
+        {id:m.id+'-t',name:'Motor '+m.n+' · temperatura',value:connected?m.tc:null,unit:'°C',status:connected?lvl(m.tc,...MLIM.t):'SINDATO'},
+        {id:m.id+'-a',name:'Motor '+m.n+' · corriente',value:connected?m.a:null,unit:'A',status:connected?lvl(m.a,...MLIM.a):'SINDATO'}])
+    ]})),alerts:connected?[...fails(),...warns().map(w=>w[0])]:[]};
+  return packet;
+}
+function publishTelemetry(packet=telemetrySnapshot()){
+  const frame=$('simulator');if(!frame.contentWindow||!frame.hasAttribute('src'))return;
+  frame.contentWindow.postMessage(packet,location.origin);
+  frame.contentWindow.postMessage({type:'bicho:visibility',active:curView()==='operacion'},location.origin);
+}
+addEventListener('message',event=>{
+  if(event.origin===location.origin&&event.source===$('simulator').contentWindow&&event.data?.type==='bicho:ready')publishTelemetry();
+});
+
+const VIEWS=['operacion','navegacion','excavacion','direccion','seguridad'];
 const curView=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'operacion';
-function route(){const v=curView();VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));drawAll();}
-addEventListener('hashchange',route);
+function route(){
+  if(['#vista-3d','#control'].includes(location.hash))history.replaceState(null,'','#operacion');
+  const v=curView();const frame=$('simulator');if(entered&&v==='operacion'&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));drawAll();}
+addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});
+let entered=false;
+try{entered=sessionStorage.getItem('bicho.entered')==='1';}catch{}
+function enterOperation(){
+  entered=true;try{sessionStorage.setItem('bicho.entered','1');}catch{}
+  $('welcome').remove();document.body.classList.remove('welcoming');
+  history.replaceState(null,'','#operacion');route();document.querySelector('.tabs a').focus();
+}
+if(entered){$('welcome').remove();}else{document.body.classList.add('welcoming');$('enterOperation').onclick=enterOperation;}
+
 $('mods').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)location.hash=b.dataset.m==='dir'?'direccion':'excavacion';});
 
+function moduleDetails({readings,status},key){
+  const motors=MOT.filter(m=>m.mod===key);
+  const chips=motors.map(m=>{
+    const state=readings.filter(r=>r.id.startsWith(m.id+'-')).reduce((st,r)=>RK[r.status]>RK[st]?r.status:st,status==='DETENIDO'?'DETENIDO':'OK');
+    return `<span class="mot ${state}" title="${STN(state)}">${m.n}</span>`;
+  }).join('');
+  const issues=readings.filter(r=>r.status!=='OK').sort((a,b)=>RK[b.status]-RK[a.status]);
+  const temps=readings.filter(r=>r.unit==='°C'&&r.value!==null);
+  const lines=issues.length?issues:readings.slice(0,1);
+  const detail=lines.map(r=>`<span class="kv ${r.status}">${r.name} · <b>${r.value===null?'Sin datos':f(r.value,SN[r.id]?.d??1)+' '+r.unit}</b></span>`).join('');
+  const peak=!issues.length&&temps.length?`<span class="kv">Motor más caliente · <b>${f(Math.max(...temps.map(r=>r.value)),1)} °C</b></span>`:'';
+  return (chips?`<span class="mots">${chips}</span>`:'')+(readings.length===0?'Telemetría por confirmar':readings.every(r=>r.value===null)?'Sin lecturas vigentes':detail+peak);
+}
+function renderModules(snapshot){
+  const grid=$('mods');
+  for(const mod of snapshot.modules){
+    const key=MODS.find(([k])=>MODULE_3D[k]===mod.id)[0];
+    let button=grid.querySelector('[data-m="'+key+'"]');
+    if(!button){
+      button=document.createElement('button');
+      button.dataset.m=key;
+      grid.append(button);
+    }
+    button.className='mod '+mod.status;
+    const content=`<h3>${mod.name}</h3><span class="ms">${STN(mod.status)}</span>${moduleDetails(mod,key)}`;
+    if(button.innerHTML!==content)button.innerHTML=content;
+  }
+}
+
 function drawAll(){
-  const g=gstate(),T=Date.now(),il=interlocks(),wn=warns(),secs=Math.round((T-S.lastT)/1000),v=curView();
+  // Los escenarios también cambian sensores entre dos muestras del reloj.
+  enforceInterlocks();
+  const snapshot=telemetrySnapshot();
+  publishTelemetry(snapshot);
+  const g=gstate(),T=Date.now(),live=linkOk(),il=interlocks(),wn=warns(),secs=Math.round((T-S.lastT)/1000),v=curView();
+  if(stopDialog.open&&(!live||S.estop||S.spect))stopDialog.close();
+  $('trip').disabled=!S.demo&&!!tripBlocked();
+  $('trip').setAttribute('aria-pressed',String(S.demo));
+  $('trip').textContent=S.demo?'×1800 · Volver a ×1':'▶ Demo 30 m';
+  $('trip').title=S.demo?'Volver a velocidad normal sin reiniciar':'Reiniciar el recorrido desde 0 m y acelerar el avance';
   // barra superior (del panel antiguo: minando / energía / enlace / último dato)
-  const tb=[['Minando',S.cye?(S.mining&&!S.estop?'Sí':'No'):'—',''],['Energía',S.cye?'Energizada':'—',S.cye?'':'off'],['Enlace',S.cye?'En vivo · '+Math.round(38+Math.random()*12)+' ms':'Caído',S.cye?'':'bad'],['Último dato',S.cye?(T-S.lastT<1000?'Ahora':'Hace '+secs+' s'):'Hace '+secs+' s',S.cye?'':'off'],['Operación',pad(S.opT/3600)+':'+pad(S.opT%3600/60)+':'+pad(S.opT%60),''],['Origen','Simulación','sim']];
+  const tb=[['Minando',live?(S.mining&&!S.estop?'Sí':'No'):'—',''],['Energía',live?'Energizada':'—',live?'':'off'],['Enlace',live?'En vivo · '+Math.round(38+Math.random()*12)+' ms':'Caído',live?'':'bad'],['Telemetría',dataStatus(live,S.lastT),''],['GNC',dataStatus(navOk(),S.lastNav),''],['Operación',pad(S.opT/3600)+':'+pad(S.opT%3600/60)+':'+pad(S.opT%60),''],['Origen','Simulación','sim']];
   $('tb').innerHTML=tb.map(([k,x,c])=>`<div><small>${k}</small><b class="${c}">${x}</b></div>`).join('');
   // franja
   $('strip').className='strip s-'+g;document.body.classList.toggle('alarm',g==='FALLA'||g==='PARO');
   $('gst').textContent=GNAME[g];
   let what,doo;
   if(g==='SIN'){what='No llegan datos de la máquina hace '+secs+' s.';doo='Los valores están atenuados y muestran el último dato. Reconectando… Si hace falta, usa el botón físico de paro.';}
-  else if(g==='PARO'){what={enviado:'Paro solicitado a Control y Estados…',aceptado:'Paro aceptado por Control y Estados. Esperando confirmación de que los motores se detuvieron…',confirmado:'Paro confirmado ('+S.stopFrom+'): motores detenidos.'}[S.esStage]||'Paro de emergencia activo.';doo=S.esStage==='confirmado'?'Para rearmar: libera el botón físico y confirma el rearme en pantalla.':'No se ha confirmado que la máquina esté detenida.';}
-  else if(g==='FALLA'){what='Control y Estados detuvo la máquina: '+fails().join('; ')+'.';doo=interlocks().some(i=>i.n===SN.level.name)?'Comandos bloqueados. Mira el llenado en la cámara de slurry (Propulsión y excavación), que es el respaldo de este sensor.':'Comandos bloqueados hasta que se normalice. Revisa Seguridad y CyE.';}
+  else if(g==='PARO'){what=stopStatus(S.esStage);doo=S.esStage!=='confirmado'?'No se ha confirmado que la máquina esté detenida.':S.latched?'Libera el botón físico y confirma el rearme en pantalla.':'Confirma el rearme en Control manual para volver al estado Lista.';}
+  else if(g==='FALLA'){what='Control y Estados detuvo la máquina: '+fails().join('; ')+'.';doo='Comandos bloqueados hasta que se normalice. Revisa Seguridad y CyE.';}
   else if(g==='ADVERTENCIA'){what=wn[0][0]+'. La máquina sigue.';doo=wn[0][1]+(wn.length>1?' Hay '+(wn.length-1)+' advertencia(s) más.':'');}
   else if(g==='EXCAVANDO'){what='Avance estable a '+f(S.adv)+' cm/min.';doo='No tienes que hacer nada.';}
+  else if(S.chain>=30){what='Recorrido completado · 30 m';doo='La simulación se detuvo en el pozo de llegada.';}
   else{what='Todo en orden. Máquina detenida.';doo='Puedes iniciar el avance.';}
   $('gwhat').textContent=what;$('gdo').textContent=doo;
-  const also=[S.f.cam&&'cámara sin imagen',S.f.hist&&'histórico caído (los datos no se guardan; las alertas siguen)',S.f.nabc&&'envío a NABC caído'].filter(Boolean);
+  const also=[S.f.cam&&'cámara del casing sin imagen (escenario)',S.f.hist&&'histórico caído (los datos no se guardan; las alertas siguen)',S.f.nabc&&'envío a NABC caído'].filter(Boolean);
   $('galso').textContent=also.length&&g!=='SIN'?'Además: '+also.join(' · '):'';
   $('gfacts').innerHTML=`<span>Fallas ${il.length}</span><span>Advertencias ${wn.length}</span>`;
   $('views').classList.toggle('dim',g==='SIN');
-  const navStale=S.f.gnc&&S.cye;
-  ['cAv','cDev','cExit','cPose','cPose3'].forEach(id=>$(id).classList.toggle('stale',navStale));
-  ['tAv','tPose','tPose3'].forEach(id=>{$(id).textContent=navStale||!S.cye?'GNC · sin dato':id==='tAv'?'GNC · cuerda':'GNC';$(id).className='tag'+(navStale||!S.cye?' sd':'');});
+  const navStale=!navOk();
+  ['cAv','cDev','cExit','cPose'].forEach(id=>$(id).classList.toggle('stale',navStale));
+  ['tAv','tPose'].forEach(id=>{$(id).textContent=navStale||!S.cye?'GNC · sin dato':id==='tAv'?'GNC · cuerda':'GNC';$(id).className='tag'+(navStale||!S.cye?' sd':'');});
   document.querySelectorAll('.ndT').forEach(e=>e.textContent=hms(new Date(S.lastNav)));
 
   // reglas NABC (se calculan siempre; se muestran en Navegación y resumen en Operación)
@@ -652,7 +1069,7 @@ function drawAll(){
     ['Telemetría a 0,1 Hz o más','Último envío hace '+Math.round(tAge)+' s (uno cada 10 s)',tOk?'':'att',tOk?'CUMPLE':'ATENCIÓN'],
     ['Pose 6DOF reportada siempre',navOk()?'Llegando':'No llega hace '+Math.round((T-S.lastNav)/1000)+' s',navOk()?'':'att',navOk()?'CUMPLE':'ATENCIÓN'],
     ['Corona a más de 0,5 m','Corona a '+f(4-0.25-S.dz/100,2)+' m de profundidad','','CUMPLE'],
-    ['Giro de 5° pasados los 10 m',turn>=5?'Giro completado':S.chain<14?'Empieza a los 14 m (supuesto)':'En curso: '+f(turn)+'° de 5°',turn>=5?'':'pend',turn>=5?'CUMPLE':'PENDIENTE'],
+    ['Giro de 5° pasados los 10 m',!navOk()?'Sin datos GNC':turn>=5?'Giro completado':S.chain<14?'Empieza a los 14 m (supuesto)':'En curso: '+f(turn)+'° de 5°',!navOk()?'att':turn>=5?'':'pend',!navOk()?'SIN DATO':turn>=5?'CUMPLE':'PENDIENTE'],
     ['Salida a menos de 0,5 m del eje','Prevista a '+f(ed,0)+' cm del eje',ed>50?'att':'pend',ed>50?'ATENCIÓN':'EN CAMINO'],
   ];
   const nAtt=R.filter(r=>r[2]==='att').length;
@@ -663,25 +1080,30 @@ function drawAll(){
     const segs=[];for(let i=0;i<30;i++){const c=i<Math.floor(S.chain)?'d':i===Math.floor(S.chain)?'c':'';segs.push(`<i class="${c}" ${c==='c'?`style="--p:${((S.chain%1)*100).toFixed(0)}%"`:''}></i>`);}
     $('segs').innerHTML=segs.join('');
     const ph=S.chain<2?0:S.chain<14?1:S.chain<22?2:3;[...$('phases').children].forEach((d,i)=>d.classList.toggle('on',i===ph));
-    $('ch').textContent=f(S.chain,1);$('vel').textContent=S.cye&&S.mining?f(S.adv)+' cm/min':'0 cm/min';
-    const mins=(30-S.chain)*100/Math.max(S.adv,0.01);$('eta').textContent=S.mining&&S.cye?(mins>120?Math.floor(mins/60)+' h '+pad(mins%60)+' min':Math.round(mins)+' min'):'—';
-    $('fase').textContent=['Lanzamiento','Crucero','Giro de 5°','Salida'][ph];
+    const distance=Math.min(30,Math.max(0,S.chain));
+    const reached=distance>=30;
+    $('progressPct').textContent=navOk()?f(reached?100:Math.min(99.9,distance/30*100),reached?0:1)+' %':'—';
+    $('remaining').textContent=!navOk()?'Sin datos GNC':reached?'Meta alcanzada':30-distance<0.1?'Quedan menos de 0,1 m':'Faltan '+f(30-distance,1)+' m';
+    if(navOk())$('segs').setAttribute('aria-valuenow',distance.toFixed(2));
+    else $('segs').removeAttribute('aria-valuenow');
+    $('ch').textContent=f(distance,reached||distance<29.95?1:2);$('vel').textContent=snapshot.advance===null?'—':f(snapshot.advance)+' cm/min';
+    const mins=(30-S.chain)*100/Math.max(S.adv,0.01);$('eta').textContent=snapshot.running&&navOk()?(mins>120?Math.floor(mins/60)+' h '+pad(mins%60)+' min':Math.round(mins)+' min'):'—';
+    $('fase').textContent=reached?'Llegada':['Lanzamiento','Crucero','Giro de 5°','Salida'][ph];
     const dv=(x,id)=>{$(id).textContent=f(Math.abs(x),1)+' cm';$(id).className=Math.abs(x)>=15&&navOk()?'att':'';};
     dv(S.dy,'dy');dv(S.dz,'dz');
     $('dyd').textContent=S.dy>=0?'a la derecha':'a la izquierda';$('dzd').textContent=S.dz>=0?'arriba':'abajo';
     $('dyt').textContent=navOk()?'tendencia '+(S.ty>=0?'↗ ':'↘ ')+f(S.ty,2)+' cm/m':'';$('dzt').textContent=navOk()?'tendencia '+(S.tz>=0?'↗ ':'↘ ')+f(S.tz,2)+' cm/m':'';
     devChart('chY',1);devChart('chZ',2);drawExit();
-    // módulos
-    $('mods').innerHTML=MODS.map(([k,n])=>{const st=modSt(k),ms=MOT.filter(m=>m.mod===k),ss=SEN.filter(s=>s.mod===k);const key=ss.find(s=>sSt(s)!=='OK')||ss[0];
-      return`<button class="mod ${st}" data-m="${k}"><h3>${n}</h3><span class="ms">${STN(st)}</span><div class="mots">${ms.length?ms.map(m=>`<span class="mot ${mSt(m)}" title="${STN(mSt(m))}">${m.n}</span>`).join(''):'<span class="sm">Sin motor</span>'}</div><div class="kv">${key.name}: <b>${sSt(key)==='SINDATO'?'—':f(key.v,key.d)+' '+key.u}</b>${k==='muck'?'<br><span class="tbc">motores por confirmar</span>':''}</div></button>`;}).join('');
-    // control
-    const msgBlock=blockReason('start');
+    renderModules(snapshot);
+    $('offsets').innerHTML=navOk()
+      ? `<span>Lateral<b>${f(Math.abs(S.dy),1)} cm ${S.dy>=0?'→':'←'}</b></span><span>Vertical<b>${f(Math.abs(S.dz),1)} cm ${S.dz>=0?'↑':'↓'}</b></span>`
+      : 'Sin datos GNC · corrección bloqueada';
     const cm=$('ctlmsg');
     if(g==='SIN'){cm.className='ctlmsg bad';cm.textContent='Sin conexión: comandos bloqueados. El paro físico sigue disponible.';}
-    else if(g==='PARO'){cm.className='ctlmsg bad';cm.textContent='Paro activo: comandos bloqueados. Sigue los pasos de rearme de abajo.';}
+    else if(g==='PARO'){cm.className='ctlmsg bad';cm.textContent=stopStatus(S.esStage)+'. Comandos bloqueados.';}
     else if(g==='FALLA'){cm.className='ctlmsg bad';cm.textContent='Falla: Control y Estados bloqueó los comandos. El paro sigue disponible.';}
     else if(S.gncProp){cm.className='ctlmsg att';cm.textContent='GNC propone una corrección (abajo).';}
-    else{cm.className='ctlmsg';cm.textContent=S.mining?'Avanzando. Puedes pausar o corregir con la cruceta.':'Lista. Puedes iniciar el avance.';}
+    else{cm.className='ctlmsg';cm.textContent=S.chain>=30?'Recorrido completado · 30 m':S.mining?'Avanzando · pausa o corrige el rumbo':'Lista. Puedes iniciar el avance.';}
     for(const[id,c]of[['bStart','start'],['bPause','pause']]){const r=blockReason(c);$(id).disabled=!!r;$(id).classList.toggle('pend',S.pend===c);}
     const pr=blockReason('pad');document.querySelectorAll('#pad button').forEach(b=>b.disabled=!!pr);$('bGnc').disabled=!!pr;
     if(['SIN','FALLA','PARO'].includes(g))$('why').textContent='';
@@ -692,7 +1114,7 @@ function drawAll(){
     $('bRearm').disabled=!!S.latched||!!S.pend||S.esStage!=='confirmado';
     $('rNext').textContent='Siguiente paso: '+(S.esStage!=='confirmado'?'esperar que se confirme el paro.':S.latched?'liberar el botón físico en la estación.':'presionar Rearmar y confirmar.');
   }
-  S.gncProp=!navOk()?null:Math.abs(S.dy)>=15?{ax:'y',txt:'1,0° '+(S.dy>0?'a la izquierda':'a la derecha')}:Math.abs(S.dz)>=15?{ax:'z',txt:'1,0° '+(S.dz>0?'hacia abajo':'hacia arriba')}:null;
+  S.gncProp=!navOk()?null:Math.abs(S.dy)>=15?{ax:'y',txt:(S.dy>0?'a la izquierda':'a la derecha')}:Math.abs(S.dz)>=15?{ax:'z',txt:(S.dz>0?'hacia abajo':'hacia arriba')}:null;
   $('gnc').classList.toggle('on',!!S.gncProp);if(S.gncProp)$('gncTxt').textContent='Desviación de '+f(Math.abs(S.gncProp.ax==='y'?S.dy:S.dz),0)+' cm (llegó a 15 cm). Corrección sugerida: '+S.gncProp.txt+'.';
 
   if(v==='navegacion'){
@@ -701,21 +1123,21 @@ function drawAll(){
     const ns=x=>navOk()?(x>=15?'ADVERTENCIA':'OK'):'SINDATO';
     $('navBars').innerHTML=bar('Desviación en planta',Math.abs(S.dy),'cm',1,null,null,15,50,ns(Math.abs(S.dy)))+bar('Desviación en perfil',Math.abs(S.dz),'cm',1,null,null,15,50,ns(Math.abs(S.dz)))+bar('Salida prevista (error al objetivo)',ed,'cm',0,null,null,15,50,ns(ed));
   }
-  if(v==='vista-3d')$('pose3').innerHTML=poseRo();
   if(v==='excavacion'){
     $('excGrid').innerHTML=['cab','pro','muck','cas'].map(k=>{const st=modSt(k),ms=MOT.filter(m=>m.mod===k);
       return`<div class="card c3"><div class="hd"><h2>${MODN[k]}</h2><span class="chip ${st==='FALLA'?'r':st==='ADVERTENCIA'?'o':st==='SINDATO'||st==='DETENIDO'?'g':'n'}">${STN(st)}</span></div>`+
       `<dl class="ro">${SEN.filter(s=>s.mod===k).map(s=>{const x=sSt(s);return roRow(s.name,x==='SINDATO'?'—':f(s.v,s.d),s.u,x,x==='OK'?'':`<span class="chip ${x==='FALLA'?'r':x==='ADVERTENCIA'?'o':'g'}">${STN(x)}</span>`);}).join('')}</dl>`+
       (ms.length?`<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Motor</th><th>Temperatura</th><th>Corriente</th><th>Estado</th></tr></thead><tbody>${ms.map(m=>{const x=mSt(m);return`<tr><td><b>${m.n}</b></td><td class="n">${S.cye?f(m.tc,0)+' °C':'—'}</td><td class="n">${S.cye?f(m.a,1)+' A':'—'}</td><td><span class="chip ${x==='FALLA'?'r':x==='ADVERTENCIA'?'o':x==='OK'?'n':'g'}">${STN(x)}</span></td></tr>`;}).join('')}</tbody></table></div><p class="sm" style="margin:6px 0 0">Límites de ejemplo: temperatura aviso 65 °C, alarma 75 °C; corriente aviso 24 A, alarma 30 A.</p>`:'')+
-      (k==='muck'?'<p class="sm">Número de motores y datos de muck removal: <span class="tbc">por confirmar</span> (la extracción pasa de succión a paletas con poleas).</p>':'')+
-      (k==='cab'?`<div class="cam${!S.cye?' off':''}${lvlBad()?' bk':''}"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">${slurrySvg()}</svg><div class="ov"><span>CÁMARA SLURRY · CABEZAL</span><span>${now()}</span></div>${lvlBad()?'<div class="bkl">Respaldo del sensor de llenado</div>':''}<div class="lost">SIN IMAGEN</div></div><p class="sm">Cámara dentro de la cámara de slurry: respaldo visual si falla el sensor de llenado. Marcas de nivel en la pared: <span class="tbc">por confirmar</span></p>`:'')+
-      (k==='cas'?`<div class="cam${S.f.cam||!S.cye?' off':''}"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">${camSvg()}</svg><div class="ov"><span>CÁMARA CASING</span><span>${now()}</span></div><div class="lost">SIN IMAGEN<br>último cuadro a las ${hms(new Date(S.camT))}</div></div>`:'')+
+      (k==='cab'?'<p class="sm">Dos motores comparten el eje. El agua llega desde superficie y sale por la ducha de la cápsula de barro.</p>':'')+
+      (k==='pro'?'<p class="sm">Diez orugas en dos conjuntos de cinco. Los canales de motor de esta tabla son simulados. Asignación de motores y pares pendiente.</p>':'')+
+      (k==='muck'?'<p class="sm">El barro entra por debajo, se deshacen los grumos y la pasta sale por la línea de succión hacia superficie. La actualización describe una bomba de diafragma.</p><p class="nd-note">Por confirmar: señales de la bomba, sensor de nivel y cámara de video.</p>':'')+
+      (k==='cas'?`<p class="sm">Revestimiento plegable de geotela y aros. Se agregan tramos conforme avanza la máquina.</p><p class="nd-note">La extensión es un valor de demostración. La medición real y el registro de tramos instalados están por confirmar.</p><div class="cam-placeholder"><strong>Cámara del casing</strong><span>${S.f.cam||!S.cye?'Sin imagen · escenario simulado':'Video por integrar'}</span></div>`:'')+
       '</div>';}).join('');
   }
   if(v==='direccion'){
     $('dirRo').innerHTML=SEN.filter(s=>s.mod==='dir').map(s=>{const x=sSt(s);return roRow(s.name,x==='SINDATO'?'—':f(s.v,s.d),s.u,x);}).join('')+MOT.filter(m=>m.mod==='dir').map(m=>{const x=mSt(m);return roRow('Motor '+m.n+' · temperatura',S.cye?f(m.tc,0):'—','°C',x);}).join('');
-    $('hd2').textContent=f(turn);$('hdv').textContent=f(turn)+'°';$('hdi').style.left=`calc(${Math.min(100,turn/6*100)}% - 2px)`;
-    $('turnTxt').textContent=S.chain<10?'La regla aplica pasados los 10 m.':turn>=5?'Giro de 5° cumplido.':'Tramo del giro previsto entre 14 y 22 m (supuesto).';
+    $('hd2').textContent=navOk()?f(turn):'—';$('hdv').textContent=navOk()?f(turn)+'°':'Sin datos GNC';$('hdi').style.display=navOk()?'':'none';$('hdi').style.left=`calc(${Math.min(100,turn/6*100)}% - 2px)`;
+    $('turnTxt').textContent=!navOk()?'El giro requiere datos vigentes de GNC.':S.chain<10?'La regla aplica pasados los 10 m.':turn>=5?'Giro de 5° cumplido.':'Tramo del giro previsto entre 14 y 22 m (supuesto).';
   }
   if(v==='seguridad'){
     $('esBig').textContent=S.estop?'ACTIVO':'LIBERADO';$('esBig').className='big2'+(S.estop?' r':'');
@@ -725,7 +1147,7 @@ function drawAll(){
     $('ilist').innerHTML=il.length?il.map(i=>`<li><b>${esc(i.n)}</b><span>${esc(i.why)}</span><br><span><b style="display:inline;font:700 14px Blinker;text-transform:none">Inhibe:</b> ${esc(i.inh)}</span></li>`).join(''):'<li class="ok"><b>Sin enclavamientos activos</b></li>';
     const pend=S.estop?[S.esStage==='confirmado'?null:'Esperar confirmación del paro',S.latched?'1 · Liberar el botón físico':null,'2 · Rearmar en pantalla'].filter(Boolean):[];
     $('rlist').innerHTML=pend.length?pend.map(p=>`<li><b>${p}</b></li>`).join(''):'<li class="ok"><b>Sin acciones pendientes</b></li>';
-    const L=[['Control y Estados',S.cye,S.cye?'En vivo':'Caído hace '+secs+' s'],['GNC (pose)',navOk(),navOk()?'Llegando':'Sin dato'],['Cámara del casing',!S.f.cam&&S.cye,S.f.cam?'Sin imagen':'Normal'],['Cámara de slurry',S.cye,'Normal'],['Histórico',!S.f.hist,S.f.hist?'Caído: no se guardan datos':'Guardando'],['Envío a NABC',!S.f.nabc&&S.cye,'Último hace '+Math.round(tAge)+' s']];
+    const L=[['Control y Estados',S.cye,S.cye?'En vivo':'Caído hace '+secs+' s'],['GNC (pose)',navOk(),navOk()?'Llegando':'Sin dato'],['Cámara del casing',false,S.f.cam||!S.cye?'Sin imagen (escenario)':'Video por integrar'],['Histórico',!S.f.hist,S.f.hist?'Caído: no se guardan datos':'Guardando'],['Envío a NABC',!S.f.nabc&&S.cye,'Último hace '+Math.round(tAge)+' s']];
     $('links').innerHTML=L.map(([n,ok,d])=>`<li class="${ok?'':'att'}"><span><strong>${n}</strong><br>${d}</span><b>${ok?'OK':'ATENCIÓN'}</b></li>`).join('');
     const AL=[...fails().map(x=>['FALLA','Control y Estados',x]),...wn.map(x=>['ADVERTENCIA','Interfaz',x[0]]),...also.map(x=>['AVISO','Interfaz',x])];
     if(!S.cye)AL.unshift(['FALLA','Interfaz','Sin conexión con Control y Estados']);
@@ -736,39 +1158,47 @@ function drawAll(){
 }
 
 /* ---------- simulación ---------- */
+function enforceInterlocks(){
+  if(!interlocks().length)return;
+  S.demo=false;
+  if(!S.mining)return;
+  S.mining=0;
+  log('CyE','Máquina detenida por Control y Estados: '+fails().join('; '),'rej');
+}
 function tick(){
-  const T=Date.now(),dt=.5*(S.f.spd?600:1);
+  const T=Date.now(),dt=.5*(S.demo?1800:S.f.spd?600:1);
   if(S.cye){
     S.lastT=T;
-    const run=S.mining&&!S.estop;
-    S.slurry+=((run?40+8*Math.sin(T/120000):24)-S.slurry)*Math.min(1,.02*(S.f.spd?40:1));
+    let run=S.mining&&!S.estop&&!interlocks().length;
     for(const s of SEN){
       if(s.id==='water'&&S.f.frz)continue; // sensor congelado: no llegan muestras nuevas
-      if(s.id==='level'&&S.f.lvl)continue; // sensor de llenado falla: la cámara de slurry es el respaldo
       let tg=s.nom;
-      if(s.id==='rpm')tg=run?42:0;if(s.id==='thrust')tg=run?18:0;if(s.id==='line')tg=run?2.2:.3;
+      if(s.id==='rpm')tg=run?42:0;if(s.id==='thrust')tg=run?18:0;
+      if(s.id==='stretch')tg=2.4+Math.min(2.6,Math.max(0,S.chain-12.4)*0.15); // Solo para la demo, sin umbrales de alarma.
       if(s.id==='bag')tg=S.bagFault?4.8:8.4;
-      if(s.id==='level')tg=S.slurry+jit(.6);
-      if(s.id==='stretch')tg=2.2+S.chain%5*.12;
       if(s.id==='w1')tg=1.2+S.ty*2;if(s.id==='w2')tg=.6+Math.abs(S.tz)*2;
-      s.v+=(tg-s.v)*.3+(['level','stretch','w1','w2'].includes(s.id)?0:jit((s.hw||10)*.01));if(s.la==null)s.v=Math.max(0,s.v);s.t=T;}
-    for(const m of MOT){const i=+m.id.slice(1),tg=run?(m.mod==='muck'?40:46+i%3*3):32;m.tc+=(tg-m.tc)*.05+jit(.3);m.a+=((run?14+i%2*2:.5)-m.a)*.3+jit(.4);}
+      s.v+=(tg-s.v)*.3+(['w1','w2','stretch'].includes(s.id)?0:jit((s.hw||10)*.01));if(s.la==null)s.v=Math.max(0,s.v);s.t=T;}
+    for(const m of MOT){const i=+m.id.slice(1),tg=S.f.heat&&m.id==='m3'?78:run?46+i%3*3:32;m.tc+=(tg-m.tc)*.05+jit(.3);m.a+=((run?14+i%2*2:.5)-m.a)*.3+jit(.4);}
     // CyE detiene la máquina ante cualquier enclavamiento
-    if(interlocks().length&&S.mining){S.mining=0;log('CyE','Máquina detenida por Control y Estados: '+fails().join('; '),'rej');}
+    enforceInterlocks();
+    run=S.mining&&!S.estop&&!interlocks().length;
     if(run){
       S.opT+=dt;S.adv+=(2.4-S.adv)*.3+jit(.15);
       if(!S.f.gnc){
         const dc=S.adv/100/60*dt;S.chain=Math.min(30,S.chain+dc);
         S.dy+=S.ty*dc+jit(.05);S.dz+=S.tz*dc+jit(.05);
         S.ty+=(-S.dy*0.004)*dc;S.tz+=(-S.dz*0.004)*dc;
-        if(S.chain>=14&&S.chain<=22)S.heading=(S.chain-14)/8*5;else if(S.chain>22)S.heading=5;
-        S.roll=.3+jit(.2);S.pitch=-.4+jit(.2);
+        Object.assign(S,routeAngles(S.chain));
+        S.roll=.3+jit(.2);
+        if(S.chain>=30){
+          S.mining=0;S.adv=0;SN.rpm.v=0;SN.thrust.v=0;S.demo=false;setF('spd',0);
+          log('Simulación','Llegada al pozo · 30 m');
+        }
         const l=S.path[S.path.length-1];if(S.chain-l[0]>.1)S.path.push([S.chain,S.dy,S.dz]);else{l[1]=S.dy;l[2]=S.dz;}
         S.lastNav=T;
       }
     }else{S.adv+=(0-S.adv)*.4;if(!S.f.gnc)S.lastNav=T;}
     if(!S.f.nabc&&T-S.nabcT>=10000)S.nabcT=T;
-    if(!S.f.cam)S.camT=T;
   }
   drawAll();
 }
